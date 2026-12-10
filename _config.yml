@@ -30,7 +30,7 @@ author:
   location         : "Boukan, Iran"
   employer         : "Independent researcher"
   uri              : # URL
-  email            : "mohammadrezataheriboukani@gmail.com" 
+  email            : # hidden: written on the About page instead
 
   # Academic websites
   academia         : # URL
@@ -66,7 +66,7 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : "mohammadreza-taheriboukani"
+  linkedin         : "mohammadreza-taheriboukani-a00540429"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
