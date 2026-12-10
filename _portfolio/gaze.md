@@ -1,10 +1,10 @@
 ---
 title: "Gaze and visual attention"
-excerpt: "Do vision-language models know who looks at what, and when?<br/><img src='/images/gaze.svg' alt='Three moments of a scene: a child looks at a ball, then the child and an adult look at each other, then both look at a block.' width='560'>"
+excerpt: "Do vision-language models know who looks at what, and when?<br/><img src='/images/gaze.svg' alt='Three moments of a scene: a child looks at a ball, then the child and an adult look at each other, then both look at a block.' style='width:100%; max-width:560px; height:auto'>"
 collection: portfolio
 ---
 
-<img src='/images/gaze.svg' alt='Three moments of a scene: a child looks at a ball, then the child and an adult look at each other, then both look at a block.' width='640'>
+<img src='/images/gaze.svg' alt='Three moments of a scene: a child looks at a ball, then the child and an adult look at each other, then both look at a block.' style='width:100%; max-width:640px; height:auto'>
 
 I study where people look and what that tells us about attention, together with researchers at the University of Surrey.
 
