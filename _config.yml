@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
+site_theme               : "mint" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "Mohammadreza Taheriboukani"
 title_separator          : "-"
 name                     : &name "Mohammadreza Taheriboukani"
@@ -27,7 +27,7 @@ author:
   name             : "Mohammadreza Taheriboukani"
   pronouns         : # example: "she/her"  
   bio              : "Multimodal AI & human perception: audio, gaze, accessible media and games"
-  location         : "Boukan, Iran"
+  location         : "Bukan, Iran"
   employer         : "Independent researcher"
   uri              : # URL
   email            : # hidden: written on the About page instead
@@ -84,6 +84,8 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
+  preprints:
+    title: 'Preprints'
   books:
     title: 'Books'
   manuscripts:

@@ -1,6 +1,9 @@
 # The links in the header of the website, in order.
 
 main:
+  - title: "Publications"
+    url: /publications/
+
   - title: "Portfolio"
     url: /portfolio/
 

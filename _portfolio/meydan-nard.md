@@ -1,8 +1,10 @@
 ---
 title: "Meydan Nard: an accessible Persian backgammon game"
-excerpt: "A backgammon game for Android phones, designed for many kinds of players."
+excerpt: "A backgammon game for Android phones, designed for many kinds of players.<br/><img src='/images/meydan-nard.jpg' alt='A match of Meydan Nard: a teal backgammon board with the possible moves marked.' width='560'>"
 collection: portfolio
 ---
+
+<img src='/images/meydan-nard.jpg' alt='A match of Meydan Nard: a teal backgammon board with the possible moves marked.' width='640'>
 
 Meydan Nard is an Iranian backgammon (nard) game for Android phones that I design and develop in Godot 4, with 3D art made in Blender.
 

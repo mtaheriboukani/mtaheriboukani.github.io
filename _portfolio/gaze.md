@@ -1,9 +1,15 @@
 ---
 title: "Gaze and visual attention"
-excerpt: "Where people look, and tools to record and annotate it."
+excerpt: "Do vision-language models know who looks at what, and when?<br/><img src='/images/gaze.svg' alt='Three moments of a scene: a child looks at a ball, then the child and an adult look at each other, then both look at a block.' width='560'>"
 collection: portfolio
 ---
 
-I study where people look and what that tells us about attention.
+<img src='/images/gaze.svg' alt='Three moments of a scene: a child looks at a ball, then the child and an adult look at each other, then both look at a block.' width='640'>
 
-I also build tools to record and annotate gaze data.
+I study where people look and what that tells us about attention, together with researchers at the University of Surrey.
+
+**W³Gaze VQA** is a manually annotated video benchmark that asks vision large language models who looks at what, and when: 381 video clips, about 640,000 frame-level questions and 16,000 questions about time. The strongest of 16 models answers only 41% correctly, so following gaze through time is still an open problem.
+
+My part: annotating the videos, helping to build the annotation tools, and proposing improvements to the benchmark.
+
+[Paper on arXiv](https://arxiv.org/abs/2611.36731) · [Code](https://github.com/shayan137/GazeVQA)
