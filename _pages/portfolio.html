@@ -1,14 +1,11 @@
 ---
-layout: archive
-title: "Portfolio"
+layout: site
+title: "Projects"
 permalink: /portfolio/
-author_profile: true
+description: "Three projects: W3Gaze VQA, EarWitness and Meydan Nard."
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<div class="page-head">
+  <h1>Projects</h1>
+  <p class="subtitle">What people look at, what they hear, and a game built for many kinds of players.</p>
+</div>
+{% include project-cards.html %}

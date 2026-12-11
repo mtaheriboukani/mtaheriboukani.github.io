@@ -1,0 +1,197 @@
+/* Live teaser of W3GazeVQA: a ring of clips on a dark stage, with the question of the clip at the front.
+   This file is all the teaser needs. The stage is dark in every theme, because the clips read best on black. */
+.teaser { padding-block: 4px 20px; }
+.teaser figure { margin: 0; }
+.teaser figcaption {
+  max-width: 56em; margin: 10px auto 0; text-align: center; text-wrap: balance;
+  color: var(--muted, #6b7686); font-size: 15px;
+}
+.stage {
+  --s-ink: #eef2f8;
+  --s-muted: #9ba7bb;
+  --s-line: rgba(255, 255, 255, 0.12);
+  --s-accent: #8ab4ff;
+  --s-ok: #5fdc93;
+  --s-ok-bg: rgba(95, 220, 147, 0.12);
+  --s-focus: #fbbf24;
+  --s-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pill-ink: #000000;
+  --pill-edge: #05070b;
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 22px; color: var(--s-ink); color-scheme: dark;
+  font: 17px/1.6 var(--font, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  text-align: left;
+  background: linear-gradient(180deg, #121826 0%, #0a0d14 62%, #07090d 100%);
+  box-shadow: 0 30px 60px -36px rgba(8, 12, 24, 0.7);
+}
+.stage, .stage *, .stage *::before, .stage *::after { box-sizing: border-box; }
+.stage sup { font-size: 0.65em; line-height: 0; }
+
+.stage-bar {
+  position: absolute; z-index: 5; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px 0 20px; pointer-events: none;
+}
+.stage-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.stage-hint { margin-left: auto; color: var(--s-muted); font-size: 14px; transition: opacity 0.6s; }
+.stage.touched .stage-hint { opacity: 0; }
+.stage-ctl { display: inline-flex; gap: 6px; pointer-events: auto; }
+.sbtn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border-radius: 999px; border: 1px solid var(--s-line);
+  background: rgba(255, 255, 255, 0.07); color: var(--s-ink); cursor: pointer;
+}
+.sbtn:hover { background: rgba(255, 255, 255, 0.16); }
+.sbtn:focus-visible { outline: 3px solid var(--s-focus); outline-offset: 2px; }
+.stage:not(.paused) .i-play, .stage.paused .i-pause { display: none; }
+
+.ring {
+  position: relative; z-index: 1; isolation: isolate; height: 414px;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none;
+  background: radial-gradient(48% 46% at 50% 100%, rgba(72, 122, 232, 0.16), transparent 72%);
+}
+.ring.dragging { cursor: grabbing; }
+.ring:focus-visible { outline: 3px solid var(--s-focus); outline-offset: -5px; border-radius: 22px 22px 0 0; }
+.ring-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--s-muted); }
+.orbit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.orbit path { fill: rgba(120, 160, 255, 0.04); stroke: rgba(255, 255, 255, 0.17); stroke-width: 1.2; }
+
+/* light in the colours of the clip at the front. A tiny picture, blurred and then stretched, so it costs little. */
+.glow {
+  position: absolute; z-index: 0; left: 50%; bottom: var(--ring-base, 30px);
+  width: calc(var(--front-w, 480px) / 8); aspect-ratio: 16 / 9; margin-left: calc(var(--front-w, 480px) / -16);
+  transform-origin: 50% 100%; transform: scale(12, 11);
+  filter: blur(5px) saturate(1.7); opacity: 0.55; pointer-events: none;
+}
+
+/* one clip. The script moves and scales it, its own size is the size at the front. */
+.card {
+  position: absolute; left: 50%; bottom: var(--ring-base, 30px);
+  width: var(--front-w, 480px); aspect-ratio: 16 / 9; margin-left: calc(var(--front-w, 480px) / -2);
+  transform-origin: 50% 100%; will-change: transform;
+  border-radius: 14px; overflow: hidden; background: #000;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.16), 0 30px 50px -18px rgba(0, 0, 0, 0.85);
+  opacity: 0; transition: opacity 0.7s ease;
+}
+.stage.ready .card { opacity: 1; }
+.card:not(.is-front) { cursor: pointer; }
+.card.is-front { box-shadow: 0 0 0 2px rgba(138, 180, 255, 0.85), 0 0 0 7px rgba(138, 180, 255, 0.14), 0 40px 70px -24px rgba(0, 0, 0, 0.9); }
+.card video { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: inherit; background: #000; pointer-events: none; }
+.card-shade { position: absolute; inset: 0; background: #070a10; opacity: 0; pointer-events: none; }
+/* the clip flashes green at the frame its answer unlocks */
+.card.hit::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 5px var(--s-ok); opacity: 0; animation: hit 1s ease-out;
+}
+
+/* lower third: the progress of the clip at the front, its question and the answer */
+.lower { position: relative; z-index: 2; border-top: 1px solid var(--s-line); background: rgba(5, 7, 11, 0.6); }
+.rail { display: flex; align-items: center; gap: 26px; padding: 20px 22px 0; }
+.track {
+  --p: 0; position: relative; flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.13);
+  cursor: pointer; touch-action: pan-y; outline: none;
+}
+.track::before { content: ""; position: absolute; inset: -14px 0; }   /* a taller area to grab */
+.track:focus-visible { outline: 3px solid var(--s-focus); outline-offset: 9px; }
+.stage.scrubbing, .stage.scrubbing .track { cursor: grabbing; }
+.track-fill {
+  position: absolute; inset: 0; border-radius: 2px; background: var(--s-accent);
+  transform-origin: 0 50%; transform: scaleX(var(--p));
+}
+.track-head {
+  position: absolute; z-index: 2; top: 50%; left: calc(var(--p) * 100%);
+  width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: #ffffff; box-shadow: 0 0 0 4px rgba(138, 180, 255, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.track:hover .track-head, .stage.scrubbing .track-head { transform: scale(1.35); box-shadow: 0 0 0 5px rgba(138, 180, 255, 0.4); }
+.tick {
+  position: absolute; z-index: 1; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: #0b0e14; border: 2px solid var(--s-muted);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.tick.now { transform: scale(1.25); border-color: var(--s-ink); animation: tick-wait 1.4s ease-out infinite; }
+.tick.on { background: var(--s-ok); border-color: var(--s-ok); animation: none; }
+.ev {
+  --lane: 0;
+  position: absolute; top: calc(-8px - var(--lane) * 5px); height: 3px; border-radius: 2px;
+  background: var(--c, var(--s-ok)); opacity: 0; transition: opacity 0.4s;
+}
+.lower.answered .ev { opacity: 0.95; }
+.lower-frame {
+  min-width: 15ch; text-align: right; white-space: nowrap;
+  font: 600 14px/1 var(--s-mono); font-variant-numeric: tabular-nums; color: var(--s-muted);
+}
+.lower-body { max-width: 940px; min-height: 170px; margin: 0 auto; padding: 14px 24px 22px; text-align: center; }
+.lower-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 0;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+}
+.lower-type { color: var(--s-accent); }
+.lower-clip { color: var(--s-muted); text-decoration: none; }
+a.lower-clip:hover { color: var(--s-ink); text-decoration: underline; }
+.lower-clip:focus-visible { outline: 3px solid var(--s-focus); outline-offset: 2px; border-radius: 4px; }
+.lower-q { margin: 8px 0 0; font-size: 20px; line-height: 1.45; text-wrap: balance; overflow-wrap: anywhere; }
+.lower-a {
+  display: inline-block; margin: 12px 0 0; padding: 8px 16px;
+  border-radius: 12px; border: 1.5px dashed var(--s-line);
+  color: var(--s-muted); font-size: 16px; line-height: 1.5; text-wrap: balance; overflow-wrap: anywhere;
+}
+.lower.answered .lower-a {
+  border: 1.5px solid var(--s-ok); background: var(--s-ok-bg);
+  color: var(--s-ink); font-size: 18px; font-weight: 700; line-height: 1.4;
+  animation: answer-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.lower.answered .lower-a::before { content: "\2713"; margin-right: 8px; color: var(--s-ok); font-weight: 800; }
+/* a waiting answer: a ring that fills, and the frames to go */
+.wait-ring { width: 20px; height: 20px; margin-right: 10px; vertical-align: -4px; }
+.wait-rail, .wait-arc { fill: none; stroke-width: 3; }
+.wait-rail { stroke: rgba(255, 255, 255, 0.16); }
+.wait-arc { stroke: var(--s-accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 12px 12px; }
+.wait-n {
+  display: inline-block; min-width: 16ch; margin-left: 12px; padding: 2px 10px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.09); color: var(--s-ink);
+  font: 600 13px/1.5 var(--s-mono); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap;
+}
+/* a person's name in a question, in the colour of that person's box in the video */
+.stage .pname {
+  background: color-mix(in srgb, var(--c) 24%, transparent);
+  box-shadow: inset 0 -2px 0 var(--c);
+  border-radius: 4px; padding: 0 3px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.stage .pname b {
+  display: inline-block; font-size: 12px; line-height: 1.3; font-weight: 900;
+  background: var(--c); color: var(--pill-ink); border: 1.5px solid var(--pill-edge);
+  border-radius: 4px; padding: 0 4px; margin-right: 4px; vertical-align: 1px;
+}
+.lower.swap .lower-type, .lower.swap .lower-q { animation: question-in 0.5s ease both; }
+@keyframes question-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tick-wait { from { box-shadow: 0 0 0 0 rgba(238, 242, 248, 0.45); } to { box-shadow: 0 0 0 7px rgba(238, 242, 248, 0); } }
+@keyframes answer-in {
+  from { opacity: 0.2; transform: scale(0.96); box-shadow: 0 0 0 0 rgba(95, 220, 147, 0.55); }
+  to { box-shadow: 0 0 0 14px rgba(95, 220, 147, 0); }
+}
+@keyframes hit { from { opacity: 1; } to { opacity: 0; } }
+
+@media (max-width: 899px) {
+  .stage-hint { display: none; }
+  .stage-ctl { margin-left: auto; }
+  .ring { height: 300px; }
+  .lower-q { font-size: 18px; }
+}
+@media (max-width: 599px) {
+  .stage { border-radius: 16px; }
+  .stage-bar { padding: 10px 10px 0 14px; }
+  .ring { height: 250px; }
+  .rail { gap: 24px; padding: 20px 14px 0; }
+  .lower-frame { min-width: 13ch; font-size: 12px; }
+  .lower-body { padding: 12px 14px 18px; }
+  .lower-q { font-size: 16px; }
+  .lower-a, .lower.answered .lower-a { font-size: 16px; }
+  .wait-n { margin: 6px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .tick, .ev, .stage-hint, .track-head { transition: none; }
+  .lower.answered .lower-a, .lower.swap .lower-type, .lower.swap .lower-q, .tick.now, .card.hit::after { animation: none; }
+}

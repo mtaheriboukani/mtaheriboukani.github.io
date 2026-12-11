@@ -1,0 +1,76 @@
+---
+layout: site
+title: "EarWitness"
+collection: portfolio
+description: "Captions say [laughter]. They don't say who laughed. EarWitness tests whether AI can tell who made which sound, and when."
+---
+<link rel="stylesheet" href="/assets/earwitness/stage.css">
+<div class="page-head">
+  <h1>EarWitness</h1>
+  <p class="subtitle">Captions say [laughter]. They don't say who laughed.</p>
+  <p class="pills"><span class="pill quiet">Research in progress</span></p>
+</div>
+
+<section class="ew-teaser">
+  <figure>
+    <div class="ew" id="earwitness" data-audio="/assets/earwitness/clip.mp3">
+      <div class="ew-bar">
+        <span class="ew-name">
+          <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M5 13v6M11 8v16M17 11v10M23 5v22M29 13v6" fill="none" stroke="#ffd34d" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <span>EarWitness</span>
+        </span>
+        <span class="ew-hint">No sound yet. Can you tell who laughed?</span>
+        <span class="ew-ctl">
+          <button type="button" class="ew-sound" data-act="sound" aria-pressed="false">
+            <svg class="i-off" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 6v4h2.6L9 13V3L5.1 6z" fill="currentColor"/><path d="M11.2 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.9a5.8 5.8 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg class="i-on" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="#5fdc93"/></svg>
+            <span class="ew-sound-label">Play with sound</span>
+          </button>
+          <button type="button" class="sbtn" data-act="restart" aria-label="Start the clip again"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="sbtn" data-act="toggle" aria-label="Pause the clip">
+            <svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 2.8v10.4L13 8z" fill="currentColor"/></svg>
+          </button>
+        </span>
+      </div>
+
+      <div class="ew-view">
+        <canvas class="ew-canvas" role="img" aria-label="Twenty seconds of a meeting with four speakers, A to D. A caption would only say laughter, twice. The lanes show who made each sound: Speaker B laughs from 0:05 to 0:08, and Speaker D laughs from 0:09 to 0:12 while Speakers A, B and C are talking."></canvas>
+      </div>
+
+      <div class="ew-lower">
+        <div class="ew-rail">
+          <div class="ew-track" tabindex="0" role="slider" aria-label="Time in the clip"><i class="ew-fill"></i><i class="ew-head"></i></div>
+          <span class="ew-time">0:00 / 0:20</span>
+        </div>
+        <div class="ew-body">
+          <p class="ew-meta"><span class="ew-type"></span><span class="ew-count"></span></p>
+          <p class="ew-q"></p>
+          <p class="ew-a"></p>
+        </div>
+      </div>
+    </div>
+    <figcaption>Twenty seconds of a real meeting. The lanes come from human annotation, not from a model: they show what a listener hears and a caption leaves out. Each question unlocks at the moment it can be answered. Drag the bar to move through the clip.</figcaption>
+  </figure>
+</section>
+
+<div class="cols">
+  <div class="panel">
+    <h2>The idea</h2>
+    <p>A hearing viewer knows at once who laughed, who coughed and who talked over whom. A caption flattens all of that into one word.</p>
+    <p>Benchmarks for audio AI usually ask: is there a laugh? EarWitness asks: whose laugh is it? It is built from real recordings with human annotation, so every question has one answer that can be checked.</p>
+  </div>
+  <div class="panel">
+    <h2>What it asks</h2>
+    <ul class="points">
+      <li><b>Who?</b> <span>Which person made this sound.</span></li>
+      <li><b>When?</b> <span>What was happening at that moment, and what came next.</span></li>
+      <li><b>The same person?</b> <span>Whether two different sounds, a laugh and a sentence, come from one person.</span></li>
+    </ul>
+  </div>
+</div>
+<p class="lead">For deaf and hard-of-hearing viewers, "who" is often the point: a laugh from the speaker and a laugh at the speaker mean different things. If a model can pass EarWitness, captions could one day say who. It asks of sound what <a href="/portfolio/gaze/">W<sup>3</sup>Gaze VQA</a> asks of vision.</p>
+<p class="credit">Recording and annotation: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a>, meeting IS1007d, licensed CC BY 4.0. The clip is cut and faded, nothing else is changed.</p>
+
+<script src="/assets/earwitness/clip.js"></script>
+<script src="/assets/earwitness/stage.js"></script>

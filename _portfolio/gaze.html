@@ -1,0 +1,74 @@
+---
+layout: site
+title: "W³Gaze VQA"
+collection: portfolio
+description: "A video benchmark that tests whether vision language models can follow who looks at what, and when."
+---
+<link rel="stylesheet" href="/assets/w3gaze/teaser.css">
+<div class="page-head">
+  <h1>W<sup>3</sup>Gaze VQA</h1>
+  <p class="subtitle">A video benchmark that tests whether vision language models can follow who looks at what, and when.</p>
+  <p class="pills">
+    <a class="pill" href="https://arxiv.org/abs/2611.36731">Paper</a>
+    <a class="pill primary" href="https://github.com/shayan137/GazeVQA">Code</a>
+    <a class="pill" href="https://shayan137.github.io/GazeVQA/">Project page</a>
+  </p>
+</div>
+
+<!-- the teaser starts here -->
+<section class="teaser">
+  <figure>
+    <div class="stage" id="teaser" data-videos="/assets/w3gaze/videos">
+      <div class="stage-bar">
+        <span class="stage-name">
+          <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="#ff8c00" stroke-width="4"/><line x1="10" y1="10" x2="25" y2="25" stroke="#6ea0ff" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="25" r="5" fill="#6ea0ff"/></svg>
+          <span>W<sup>3</sup>GazeVQA</span>
+        </span>
+        <span class="stage-hint">Drag the ring to turn it, or the bar to scrub</span>
+        <span class="stage-ctl">
+          <button type="button" class="sbtn" data-act="prev" aria-label="Previous clip"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="sbtn" data-act="toggle" aria-label="Pause the clips">
+            <svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 2.8v10.4L13 8z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="sbtn" data-act="next" aria-label="Next clip"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </span>
+      </div>
+
+      <div class="ring" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Ten clips of the benchmark on a turning ring. The left and right arrow keys turn it.">
+        <svg class="orbit" aria-hidden="true"><path/></svg>
+        <p class="ring-loading">Loading the clips…</p>
+      </div>
+
+      <div class="lower">
+        <div class="rail">
+          <div class="track" tabindex="0" role="slider" aria-label="Frame of the clip at the front"><i class="track-fill"></i><i class="track-head"></i></div>
+          <span class="lower-frame">Frame 1</span>
+        </div>
+        <div class="lower-body">
+          <p class="lower-meta"><span class="lower-type"></span><a class="lower-clip" href="#videos"></a></p>
+          <p class="lower-q"></p>
+          <p class="lower-a"></p>
+        </div>
+      </div>
+    </div>
+    <figcaption>Ten of the 381 clips, playing with their annotated gaze. Each question is answered at the frame from which it can be answered, and the coloured bars mark the frames the answer rests on. Drag the bar to move through a clip.</figcaption>
+  </figure>
+</section>
+<!-- the teaser ends here -->
+
+<div class="cols">
+  <div class="panel">
+    <h2>The benchmark</h2>
+    <p>Understanding social gaze means knowing who looks at what, and how shared attention changes over time. W<sup>3</sup>Gaze VQA is a manually annotated video benchmark that asks vision large language models exactly that.</p>
+    <p>The strongest of the 16 models we tested answers only 41% of the questions correctly, so following gaze through time is still an open problem.</p>
+  </div>
+  <div class="panel">
+    <h2>My part</h2>
+    <p>I built the benchmark's gaze-tracking agent: a training-free agent that follows each person's gaze through a video with 85% fewer calls to the gaze estimator than estimating gaze in every frame. I also helped with the annotation.</p>
+  </div>
+</div>
+<p class="credit">Joint work with Shayan Nasiriboukani, Wish Suharitdamrong, Semco Jahanbin, Sara Atito and Muhammad Awais. The clips and their gaze labels build on the <a href="https://www.idiap.ch/en/scientific-research/data/childplay-gaze">ChildPlay gaze dataset</a>.</p>
+
+<script src="/assets/w3gaze/clips.js"></script>
+<script src="/assets/w3gaze/teaser.js"></script>
