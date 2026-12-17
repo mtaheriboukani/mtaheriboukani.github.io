@@ -48,21 +48,13 @@
 .ring {
   position: relative; z-index: 1; isolation: isolate; height: 414px;
   cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none;
-  background: radial-gradient(48% 46% at 50% 100%, rgba(72, 122, 232, 0.16), transparent 72%);
+  background: radial-gradient(56% 52% at 50% 100%, rgba(72, 122, 232, 0.13), transparent 74%);
 }
 .ring.dragging { cursor: grabbing; }
 .ring:focus-visible { outline: 3px solid var(--s-focus); outline-offset: -5px; border-radius: 22px 22px 0 0; }
 .ring-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--s-muted); }
 .orbit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .orbit path { fill: rgba(120, 160, 255, 0.04); stroke: rgba(255, 255, 255, 0.17); stroke-width: 1.2; }
-
-/* light in the colours of the clip at the front. A tiny picture, blurred and then stretched, so it costs little. */
-.glow {
-  position: absolute; z-index: 0; left: 50%; bottom: var(--ring-base, 30px);
-  width: calc(var(--front-w, 480px) / 8); aspect-ratio: 16 / 9; margin-left: calc(var(--front-w, 480px) / -16);
-  transform-origin: 50% 100%; transform: scale(12, 11);
-  filter: blur(5px) saturate(1.7); opacity: 0.55; pointer-events: none;
-}
 
 /* one clip. The script moves and scales it, its own size is the size at the front. */
 .card {

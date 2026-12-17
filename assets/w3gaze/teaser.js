@@ -61,7 +61,6 @@
   let onScreen = true;
   let drag = null;
   let scrub = null;                     // the bar is being dragged: { id, idx, done }
-  let glow = null, glowInk = null, glowTick = 0;
   let holdTimer = 0;
   let raf = 0, lastTime = 0;
   const pointer = { x: 0, tx: 0 };      // where the pointer is across the stage, from -1 to 1
@@ -111,10 +110,6 @@
   // ---- building ----
 
   function build(data) {
-    // light in the colours of the clip at the front, behind the ring
-    glow = el("canvas", { class: "glow", width: "48", height: "27", "aria-hidden": "true" });
-    glowInk = glow.getContext("2d");
-    ring.prepend(glow);
     const used = {};
     clips = data.clips.map((clip, i) => {
       const small = `${SMALL}/${clip.clip}`;
@@ -479,7 +474,6 @@
     applyScrub();
     place(now);
     update();
-    if (++glowTick % 4 === 0) paintGlow();
     raf = requestAnimationFrame(loop);
   }
 
@@ -490,16 +484,6 @@
     jump(clips[front], scrub.idx);
   }
 
-  // Each new picture is laid over the last one thinly, so the light changes softly when the ring turns.
-  function paintGlow() {
-    const v = clips[front].video;
-    if (v.readyState < 2) return;
-    try {
-      glowInk.globalAlpha = glow.dataset.lit ? 0.2 : 1;
-      glowInk.drawImage(v, 0, 0, glow.width, glow.height);
-      glow.dataset.lit = "1";
-    } catch (e) { /* a browser that will not draw this video gets no glow */ }
-  }
   function wake() { if (!raf && clips.length) { lastTime = performance.now(); raf = requestAnimationFrame(loop); } }
 
   // ---- input ----
