@@ -404,5 +404,5 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden && playing()) pause(true); });
   setInterval(() => { if (playing()) tick(); }, 250);   // a fallback when frames are throttled
 
-  choose(CLIPS[2].id, false);   // opens on the robot hand, waiting for Play
+  choose(CLIPS[2].id, false);   // opens on clip 3 (building work and birds), waiting for Play
 })();

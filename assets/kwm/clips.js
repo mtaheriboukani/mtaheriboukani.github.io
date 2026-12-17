@@ -18,12 +18,32 @@ window.KWM_CLIPS = [
     "kind": "typing",
     "spans": [
      [
-      0.5,
-      24.0
+      1.2,
+      4.7
+     ],
+     [
+      15.0,
+      18.5
      ]
     ],
     "why": "Nobody on screen is typing, and nobody reacts to it. It only competes with the voices.",
     "src": "/assets/kwm/c1_typing.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "chair",
+    "label": "Office chair creaking",
+    "role": "reduce",
+    "kind": "creak",
+    "spans": [
+     [
+      19.5,
+      23.5
+     ]
+    ],
+    "why": "Someone shifts in a creaky chair while D is talking. Nobody notices it, and it only gets in the way of the words.",
+    "src": "/assets/kwm/c1_chair.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -148,25 +168,37 @@ window.KWM_CLIPS = [
   "sounds": [
    {
     "id": "phone",
-    "label": "Phone ringing",
+    "label": "Phone ringing on the table",
     "role": "reduce",
     "kind": "phone",
     "spans": [
      [
-      5.6,
-      7.1
+      4.5,
+      7.5
      ],
      [
-      8.6,
-      10.1
-     ],
-     [
-      11.6,
-      13.1
+      11.0,
+      14.0
      ]
     ],
-    "why": "It rings three times and nobody looks up or stops talking: it carries nothing the debate needs.",
+    "why": "It rings twice and nobody looks up or stops talking: it carries nothing the debate needs.",
     "src": "/assets/kwm/c2_phone.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "wrapper",
+    "label": "Snack wrapper crinkling",
+    "role": "reduce",
+    "kind": "rustle",
+    "spans": [
+     [
+      16.0,
+      19.0
+     ]
+    ],
+    "why": "Someone opens a snack: a sharp, crackly sound that adds nothing to what is being said.",
+    "src": "/assets/kwm/c2_wrapper.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -233,7 +265,7 @@ window.KWM_CLIPS = [
  {
   "id": "c3",
   "group": "data",
-  "title": "The robot hand",
+  "title": "Building work by the canal",
   "where": "Tears of Steel (Blender Foundation)",
   "len": 16.0,
   "video": "/assets/kwm/c3.mp4",
@@ -247,8 +279,16 @@ window.KWM_CLIPS = [
     "kind": "machine",
     "spans": [
      [
-      0.0,
-      16.0
+      0.4,
+      2.2
+     ],
+     [
+      6.6,
+      8.1
+     ],
+     [
+      12.8,
+      14.5
      ]
     ],
     "why": "Loud, but nothing in the scene depends on it: neither of them reacts.",
@@ -257,33 +297,24 @@ window.KWM_CLIPS = [
     "harsh": true
    },
    {
-    "id": "hand",
-    "label": "Robot hand whirring",
+    "id": "birds",
+    "label": "Birds in the trees",
     "role": "keep",
-    "kind": "machine",
+    "kind": "nature",
     "spans": [
      [
-      6.5,
-      7.7
-     ],
-     [
-      8.9,
-      9.5
+      2.4,
+      8.4
      ]
     ],
-    "why": "Celia raises the robot hand as she asks if he is \"freaked out by my robot hand\": the sound is what they are arguing about.",
-    "src": "/assets/kwm/c3_hand.mp3",
+    "why": "Sparrows, a blackbird and a gull: the quiet sounds of a town by the canal. They tell you where the scene is and do not compete with the voices.",
+    "src": "/assets/kwm/c3_birds.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
   ],
   "inner": [],
-  "react": [
-   {
-    "t": 6.6,
-    "text": "Both look at the robot hand"
-   }
-  ],
+  "react": [],
   "caps": [
    {
     "t0": 0.0,
@@ -396,11 +427,19 @@ window.KWM_CLIPS = [
     "kind": "hum",
     "spans": [
      [
-      0.0,
-      21.5
+      1.0,
+      5.0
+     ],
+     [
+      8.0,
+      12.0
+     ],
+     [
+      15.0,
+      19.0
      ]
     ],
-    "why": "A rough, steady hum that nobody reacts to. Autistic adults name humming lights and electronics among the sounds that distress them.",
+    "why": "A failing lamp flickers on, buzzes and cuts out, three times, and nobody reacts. Autistic adults name humming lights and electronics among the sounds that distress them.",
     "src": "/assets/kwm/c5_buzz.mp3",
     "gainDb": 0.0,
     "harsh": false
