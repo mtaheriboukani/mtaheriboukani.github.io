@@ -153,8 +153,6 @@
 /* the clips to pick */
 .kwm-picker { border-top: 1px solid var(--s-line); background: rgba(5, 7, 11, 0.6); padding: 14px 18px 18px; }
 .kwm-pick-title { margin: 0 0 10px; font-weight: 700; font-size: 15px; }
-.kwm-group { margin: 0 0 6px; color: var(--s-muted); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.kwm-group + .kwm-row + .kwm-group { margin-top: 14px; }
 .kwm-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .kwm-pick {
   display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 12px; border: 1px solid var(--s-line);

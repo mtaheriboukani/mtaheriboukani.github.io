@@ -340,20 +340,16 @@
     ui.versions.querySelector(`[data-v="${version}"]`).focus();
   });
 
-  const GROUPS = [["data", "From research data and an open film"], ["lecture", "From public lectures"]];
-  for (const [g, title] of GROUPS) {
-    ui.picker.append(el("p", { class: "kwm-group", text: title }));
-    const row = el("div", { class: "kwm-row" });
-    for (const c of CLIPS.filter((x) => x.group === g)) {
-      const b = el("button", { type: "button", class: "kwm-pick", "data-id": c.id, "aria-pressed": "false" }, [
-        el("img", { src: c.poster, alt: "", loading: "lazy" }),
-        el("span", {}, [document.createTextNode(`${CLIPS.indexOf(c) + 1}. ${c.title}`), el("small", { text: c.where })]),
-      ]);
-      b.addEventListener("click", () => { pick(c.id); });
-      row.append(b);
-    }
-    ui.picker.append(row);
+  const row = el("div", { class: "kwm-row" });
+  for (const c of CLIPS) {
+    const b = el("button", { type: "button", class: "kwm-pick", "data-id": c.id, "aria-pressed": "false" }, [
+      el("img", { src: c.poster, alt: "", loading: "lazy" }),
+      el("span", {}, [document.createTextNode(`${CLIPS.indexOf(c) + 1}. ${c.title}`), el("small", { text: c.where })]),
+    ]);
+    b.addEventListener("click", () => { pick(c.id); });
+    row.append(b);
   }
+  ui.picker.append(row);
   // a clip chosen by the visitor plays at once, and on a small screen the video comes back into view
   function pick(id) {
     choose(id, true);
@@ -404,5 +400,5 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden && playing()) pause(true); });
   setInterval(() => { if (playing()) tick(); }, 250);   // a fallback when frames are throttled
 
-  choose(CLIPS[2].id, false);   // opens on clip 3 (building work and birds), waiting for Play
+  choose(CLIPS[1].id, false);   // opens on clip 2 (the parrot at the zoo), waiting for Play
 })();

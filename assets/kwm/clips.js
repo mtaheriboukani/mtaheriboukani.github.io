@@ -2,7 +2,6 @@
 window.KWM_CLIPS = [
  {
   "id": "c1",
-  "group": "data",
   "title": "The team laughs",
   "where": "AMI meeting IS1007d",
   "len": 24.5,
@@ -32,18 +31,18 @@ window.KWM_CLIPS = [
     "harsh": false
    },
    {
-    "id": "chair",
-    "label": "Office chair creaking",
+    "id": "breath",
+    "label": "Loud breathing into a headset mic",
     "role": "reduce",
-    "kind": "creak",
+    "kind": "breath",
     "spans": [
      [
-      19.5,
-      23.5
+      16.0,
+      24.0
      ]
     ],
-    "why": "Someone shifts in a creaky chair while D is talking. Nobody notices it, and it only gets in the way of the words.",
-    "src": "/assets/kwm/c1_chair.mp3",
+    "why": "Someone breathes heavily into their microphone while D is talking. Nobody reacts, and it only gets in the way of the words.",
+    "src": "/assets/kwm/c1_breath.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -157,212 +156,123 @@ window.KWM_CLIPS = [
  },
  {
   "id": "c2",
-  "group": "data",
-  "title": "A phone nobody answers",
-  "where": "AMI meeting IS1007d",
-  "len": 21.5,
+  "title": "A parrot sings at the zoo",
+  "where": "Disney's Animal Kingdom, filmed by Matanya",
+  "len": 22.0,
   "video": "/assets/kwm/c2.mp4",
   "poster": "/assets/kwm/c2.jpg",
   "orig": "/assets/kwm/c2_orig.mp3",
-  "grid": true,
   "sounds": [
    {
-    "id": "phone",
-    "label": "Phone ringing on the table",
+    "id": "baby",
+    "label": "A baby crying in the crowd",
     "role": "reduce",
-    "kind": "phone",
+    "kind": "crying",
     "spans": [
      [
-      4.5,
-      7.5
+      7.5,
+      11.5
      ],
-     [
-      11.0,
-      14.0
-     ]
-    ],
-    "why": "It rings twice and nobody looks up or stops talking: it carries nothing the debate needs.",
-    "src": "/assets/kwm/c2_phone.mp3",
-    "gainDb": 0.0,
-    "harsh": false
-   },
-   {
-    "id": "wrapper",
-    "label": "Snack wrapper crinkling",
-    "role": "reduce",
-    "kind": "rustle",
-    "spans": [
      [
       16.0,
       19.0
      ]
     ],
-    "why": "Someone opens a snack: a sharp, crackly sound that adds nothing to what is being said.",
-    "src": "/assets/kwm/c2_wrapper.mp3",
+    "why": "Off-screen, and the keeper and the parrot carry on without a glance. Autistic adults name children crying among the sounds that are hardest to bear.",
+    "src": "/assets/kwm/c2_baby.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
   ],
-  "inner": [],
-  "react": [],
+  "inner": [
+   {
+    "id": "song",
+    "label": "The parrot singing",
+    "role": "keep",
+    "kind": "music",
+    "spans": [
+     [
+      5.5,
+      21.6
+     ]
+    ],
+    "why": "The keeper holds the microphone up and everyone watches: the song is the show. A filter that turns music down would silence it."
+   }
+  ],
+  "react": [
+   {
+    "t": 5.2,
+    "text": "The keeper holds the microphone to the parrot"
+   }
+  ],
   "caps": [
    {
-    "t0": 0.34,
-    "t1": 5.32,
-    "who": "D",
-    "text": "No no we have you have designed two products now, one is with LCD and without LCD."
-   },
-   {
-    "t0": 4.61,
-    "t1": 4.88,
-    "who": "B",
-    "text": "Yeah."
-   },
-   {
-    "t0": 4.67,
-    "t1": 5.29,
-    "who": "C",
-    "text": "Yeah."
-   },
-   {
-    "t0": 5.93,
-    "t1": 11.12,
-    "who": "B",
-    "text": "But who will give the scoring uh we ourself or or a third party?"
-   },
-   {
-    "t0": 9.12,
-    "t1": 9.46,
-    "who": "A",
-    "text": "You."
-   },
-   {
-    "t0": 9.68,
-    "t1": 15.45,
-    "who": "D",
-    "text": "According to you, no according to you designers, how will feel"
-   },
-   {
-    "t0": 15.45,
-    "t1": 18.17,
-    "who": "D",
-    "text": "does it uh with LCD and without LCD?"
-   },
-   {
-    "t0": 16.52,
-    "t1": 16.81,
-    "who": "B",
-    "text": "Mm."
-   },
-   {
-    "t0": 19.46,
-    "t1": 20.96,
-    "who": "D",
-    "text": "Okay let us make this"
+    "t0": 0.0,
+    "t1": 2.6,
+    "who": "",
+    "text": "[The keeper talks to the visitors]"
    }
   ]
  },
  {
   "id": "c3",
-  "group": "data",
-  "title": "Building work by the canal",
-  "where": "Tears of Steel (Blender Foundation)",
-  "len": 16.0,
+  "title": "Karaoke night at a club",
+  "where": "Rocker Enlisted Club, Kadena Air Base (U.S. Navy video)",
+  "len": 22.0,
   "video": "/assets/kwm/c3.mp4",
   "poster": "/assets/kwm/c3.jpg",
   "orig": "/assets/kwm/c3_orig.mp3",
   "sounds": [
    {
-    "id": "jackhammer",
-    "label": "Building work on the quay",
+    "id": "glasses",
+    "label": "Glasses clinking at the bar",
     "role": "reduce",
-    "kind": "machine",
+    "kind": "glass",
     "spans": [
      [
-      0.4,
-      2.2
+      3.4,
+      5.4
      ],
      [
-      6.6,
-      8.1
+      9.8,
+      11.8
      ],
      [
-      12.8,
-      14.5
+      15.6,
+      17.6
      ]
     ],
-    "why": "Loud, but nothing in the scene depends on it: neither of them reacts.",
-    "src": "/assets/kwm/c3_jackhammer.mp3",
-    "gainDb": 0.0,
-    "harsh": true
-   },
-   {
-    "id": "birds",
-    "label": "Birds in the trees",
-    "role": "keep",
-    "kind": "nature",
-    "spans": [
-     [
-      2.4,
-      8.4
-     ]
-    ],
-    "why": "Sparrows, a blackbird and a gull: the quiet sounds of a town by the canal. They tell you where the scene is and do not compete with the voices.",
-    "src": "/assets/kwm/c3_birds.mp3",
+    "why": "Toasts at the bar, out of the picture. Nobody on screen turns to them, and the sharp clinks only cut across the song.",
+    "src": "/assets/kwm/c3_glasses.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
   ],
-  "inner": [],
-  "react": [],
-  "caps": [
+  "inner": [
    {
-    "t0": 0.0,
-    "t1": 0.5,
-    "who": "Celia",
-    "text": "You're a jerk, Thom."
-   },
-   {
-    "t0": 1.0,
-    "t1": 3.0,
-    "who": "Thom",
-    "text": "Look Celia, we have to follow our passions;"
-   },
-   {
-    "t0": 3.0,
-    "t1": 6.5,
-    "who": "Thom",
-    "text": "...you have your robotics, and I just want to be awesome in space."
-   },
-   {
-    "t0": 6.8,
-    "t1": 10.0,
-    "who": "Celia",
-    "text": "Why don't you just admit that you're freaked out by my robot hand?"
-   },
-   {
-    "t0": 10.5,
-    "t1": 12.0,
-    "who": "Thom",
-    "text": "I'm not freaked out by- it's..."
-   },
-   {
-    "t0": 13.0,
-    "t1": 14.0,
-    "who": "Thom",
-    "text": "...alright! Fine!"
-   },
-   {
-    "t0": 14.0,
-    "t1": 16.0,
-    "who": "Thom",
-    "text": "I'm freaked out! I have nightmares that I'm being chased..."
+    "id": "song",
+    "label": "The song on stage",
+    "role": "keep",
+    "kind": "music",
+    "spans": [
+     [
+      0.0,
+      22.0
+     ]
+    ],
+    "why": "The crowd holds up signs for the singers: the song is what everyone came for. A filter that turns music down would take the event away."
    }
-  ]
+  ],
+  "react": [
+   {
+    "t": 6.0,
+    "text": "The crowd holds up signs for the singer"
+   }
+  ],
+  "caps": []
  },
  {
   "id": "c4",
-  "group": "data",
   "title": "The siren is the warning",
   "where": "Tears of Steel (Blender Foundation)",
   "len": 24.0,
@@ -411,85 +321,114 @@ window.KWM_CLIPS = [
  },
  {
   "id": "c5",
-  "group": "data",
-  "title": "A buzzing lamp",
-  "where": "AMI meeting IS1007d",
-  "len": 21.5,
+  "title": "Pivot!",
+  "where": "Friends, season 5 episode 16 (Warner Bros. Television)",
+  "len": 22.5,
   "video": "/assets/kwm/c5.mp4",
   "poster": "/assets/kwm/c5.jpg",
   "orig": "/assets/kwm/c5_orig.mp3",
-  "grid": true,
   "sounds": [
    {
-    "id": "buzz",
-    "label": "Fluorescent lamp buzzing and flickering",
+    "id": "door",
+    "label": "A door slamming upstairs",
     "role": "reduce",
-    "kind": "hum",
+    "kind": "door",
     "spans": [
      [
-      1.0,
-      5.0
-     ],
-     [
-      8.0,
-      12.0
-     ],
-     [
-      15.0,
-      19.0
+      3.4,
+      4.4
      ]
     ],
-    "why": "A failing lamp flickers on, buzzes and cuts out, three times, and nobody reacts. Autistic adults name humming lights and electronics among the sounds that distress them.",
-    "src": "/assets/kwm/c5_buzz.mp3",
+    "why": "A neighbour's door, a floor up. Ross, Rachel and Chandler are busy with the couch and never react.",
+    "src": "/assets/kwm/c5_door.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "steps",
+    "label": "Footsteps on the stairs above",
+    "role": "reduce",
+    "kind": "footsteps",
+    "spans": [
+     [
+      4.5,
+      8.9
+     ]
+    ],
+    "why": "Someone climbing the stairwell, out of sight. Nobody looks up, and it only competes with the lines.",
+    "src": "/assets/kwm/c5_steps.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
   ],
-  "inner": [],
-  "react": [],
+  "inner": [
+   {
+    "id": "laughs",
+    "label": "Studio audience laughing",
+    "role": "keep",
+    "kind": "voice",
+    "fixed": true,
+    "spans": [
+     [
+      0.0,
+      1.7
+     ],
+     [
+      5.2,
+      6.6
+     ],
+     [
+      7.4,
+      13.2
+     ],
+     [
+      15.0,
+      16.3
+     ],
+     [
+      18.0,
+      22.5
+     ]
+    ],
+    "why": "The laughter is part of the scene's timing: it marks the joke and leaves room for the next line."
+   }
+  ],
+  "react": [
+   {
+    "t": 17.1,
+    "text": "Chandler snaps at Ross"
+   }
+  ],
   "caps": [
    {
-    "t0": 0.15,
-    "t1": 5.85,
-    "who": "B",
-    "text": "Again uh and the battery life is uh is an is an endurable one, again because this is"
+    "t0": 0.54,
+    "t1": 2.46,
+    "who": "Ross",
+    "text": "Up! Yes!"
    },
    {
-    "t0": 5.85,
-    "t1": 9.1,
-    "who": "B",
-    "text": "AA batteries you can choose the types of battery you want."
+    "t0": 2.96,
+    "t1": 4.96,
+    "who": "Ross",
+    "text": "Here we go! Pivot!"
    },
    {
-    "t0": 8.33,
-    "t1": 8.92,
-    "who": "D",
-    "text": "Yeah that&#39;s fine."
+    "t0": 5.67,
+    "t1": 16.89,
+    "who": "Ross",
+    "text": "Pivot! Pivot! Pivot!"
    },
    {
-    "t0": 9.1,
-    "t1": 15.0,
-    "who": "B",
-    "text": "Lithium-ion may be a good one, but you can replace it with cheaper one, again you pay for what you get,"
-   },
-   {
-    "t0": 15.0,
-    "t1": 19.2,
-    "who": "B",
-    "text": "and then um y the other p points are robust and misplacement reminder."
-   },
-   {
-    "t0": 19.2,
-    "t1": 21.44,
-    "who": "B",
-    "text": "So when you finish watching your"
+    "t0": 17.06,
+    "t1": 20.18,
+    "who": "Chandler",
+    "text": "Shut up! Shut up! Shut up!"
    }
   ]
  },
  {
   "id": "c6",
-  "group": "lecture",
-  "title": "A siren nobody hears",
+  "title": "A restless lecture hall",
   "where": "MIT 18.06, Gilbert Strang",
   "len": 22.0,
   "video": "/assets/kwm/c6.mp4",
@@ -497,18 +436,38 @@ window.KWM_CLIPS = [
   "orig": "/assets/kwm/c6_orig.mp3",
   "sounds": [
    {
-    "id": "siren",
-    "label": "Siren far outside",
+    "id": "chairs",
+    "label": "Chairs scraping on the floor",
     "role": "reduce",
-    "kind": "siren",
+    "kind": "furniture",
     "spans": [
      [
-      3.0,
-      19.0
+      2.5,
+      5.5
+     ],
+     [
+      14.5,
+      18.5
      ]
     ],
-    "why": "Far away, and the lecture carries on: nobody reacts. The same kind of sound was kept in \"The siren is the warning\".",
-    "src": "/assets/kwm/c6_siren.mp3",
+    "why": "Students moving their chairs further back. The lecture goes on and nobody turns round.",
+    "src": "/assets/kwm/c6_chairs.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "tapping",
+    "label": "A pencil tapping on a chair",
+    "role": "reduce",
+    "kind": "tapping",
+    "spans": [
+     [
+      8.5,
+      12.5
+     ]
+    ],
+    "why": "A restless tapping a few seats away. It carries nothing about the lecture and keeps pulling attention from the words.",
+    "src": "/assets/kwm/c6_tapping.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -562,27 +521,58 @@ window.KWM_CLIPS = [
  },
  {
   "id": "c7",
-  "group": "lecture",
-  "title": "Typing that doesn't matter",
-  "where": "MIT 6.0001, Ana Bell",
+  "title": "A café's opening day",
+  "where": "Koffiehuis De Branderij, in Dutch (AAVISIE)",
   "len": 22.0,
   "video": "/assets/kwm/c7.mp4",
   "poster": "/assets/kwm/c7.jpg",
   "orig": "/assets/kwm/c7_orig.mp3",
   "sounds": [
    {
-    "id": "typing",
-    "label": "A student typing",
+    "id": "grinder",
+    "label": "Coffee grinder",
     "role": "reduce",
-    "kind": "typing",
+    "kind": "machine",
     "spans": [
      [
-      0.0,
-      22.0
+      6.5,
+      9.5
      ]
     ],
-    "why": "Off-screen and unrelated to what is being taught: the lecturer is talking at the board.",
-    "src": "/assets/kwm/c7_typing.mp3",
+    "why": "Behind the counter, out of the picture. The interview carries on, and the grinding only covers the answer.",
+    "src": "/assets/kwm/c7_grinder.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "espresso",
+    "label": "Espresso machine",
+    "role": "reduce",
+    "kind": "machine",
+    "spans": [
+     [
+      12.5,
+      16.5
+     ]
+    ],
+    "why": "The pump and the steam of a coffee being made. Nobody turns to it.",
+    "src": "/assets/kwm/c7_espresso.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "cutlery",
+    "label": "Cups and cutlery",
+    "role": "reduce",
+    "kind": "dishes",
+    "spans": [
+     [
+      18.8,
+      21.6
+     ]
+    ],
+    "why": "Someone clearing a table. It belongs to the room, not to anything being said.",
+    "src": "/assets/kwm/c7_cutlery.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -592,51 +582,20 @@ window.KWM_CLIPS = [
   "caps": [
    {
     "t0": 0.0,
-    "t1": 1.53,
-    "who": "Lecturer",
-    "text": "we'll see what people think for that exercise."
+    "t1": 4.9,
+    "who": "",
+    "text": "[Speech in Dutch, over the opening-day crowd]"
    },
    {
-    "t0": 1.53,
-    "t1": 3.24,
-    "who": "Lecturer",
-    "text": "One of the most important things that you"
-   },
-   {
-    "t0": 3.24,
-    "t1": 7.28,
-    "who": "Lecturer",
-    "text": "can do in basically any programming,"
-   },
-   {
-    "t0": 7.28,
-    "t1": 11.52,
-    "who": "Lecturer",
-    "text": "in Python also, is to print things out."
-   },
-   {
-    "t0": 11.52,
-    "t1": 16.29,
-    "who": "Lecturer",
-    "text": "Printing out is how you interact with the user."
-   },
-   {
-    "t0": 16.29,
-    "t1": 18.25,
-    "who": "Lecturer",
-    "text": "To print things out, you use the print command."
-   },
-   {
-    "t0": 20.85,
+    "t0": 5.0,
     "t1": 22.0,
-    "who": "Lecturer",
-    "text": "If you're in the shell, if you simply type \"3 plus 2,\""
+    "who": "",
+    "text": "[In Dutch: a staff member answers the interviewer]"
    }
   ]
  },
  {
   "id": "c8",
-  "group": "lecture",
   "title": "Typing that matters",
   "where": "MIT 6.0001, Ana Bell",
   "len": 22.0,
@@ -655,7 +614,7 @@ window.KWM_CLIPS = [
       19.7
      ]
     ],
-    "why": "The typing is the demonstration: the code appears on screen as she types it. The same kind of sound was turned down in \"Typing that doesn't matter\".",
+    "why": "The typing is the demonstration: the code appears on screen as she types it. The same kind of sound was turned down in \"The team laughs\".",
     "src": "/assets/kwm/c8_typing.mp3",
     "gainDb": 0.0,
     "harsh": false
@@ -721,35 +680,62 @@ window.KWM_CLIPS = [
  },
  {
   "id": "c9",
-  "group": "lecture",
-  "title": "A phone in the audience",
-  "where": "MIT 6.006, Srini Devadas",
+  "title": "A cooking contest",
+  "where": "Yokota Air Base dining hall (U.S. Navy AFN video)",
   "len": 22.0,
   "video": "/assets/kwm/c9.mp4",
   "poster": "/assets/kwm/c9.jpg",
   "orig": "/assets/kwm/c9_orig.mp3",
   "sounds": [
    {
-    "id": "phone",
-    "label": "Phone ringing in the audience",
+    "id": "pans",
+    "label": "Pans clattering",
     "role": "reduce",
-    "kind": "phone",
+    "kind": "dishes",
     "spans": [
      [
-      4.2,
-      5.7
+      0.6,
+      2.6
      ],
      [
-      7.2,
-      8.7
-     ],
-     [
-      10.2,
-      11.7
+      17.6,
+      19.6
      ]
     ],
-    "why": "The lecturer doesn't react and keeps going: the ringing carries no information.",
-    "src": "/assets/kwm/c9_phone.mp3",
+    "why": "Pans stacked somewhere in the kitchen, off camera. Sudden and sharp, and nobody turns to it.",
+    "src": "/assets/kwm/c9_pans.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "hood",
+    "label": "Extractor hood humming",
+    "role": "reduce",
+    "kind": "hum",
+    "spans": [
+     [
+      4.0,
+      12.5
+     ]
+    ],
+    "why": "A hood switched on over a stove: a steady hum under the report that carries nothing.",
+    "src": "/assets/kwm/c9_hood.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "timer",
+    "label": "A timer beeping",
+    "role": "reduce",
+    "kind": "alarm",
+    "spans": [
+     [
+      13.6,
+      16.4
+     ]
+    ],
+    "why": "A timer goes off somewhere, and nobody on screen goes to it or even looks up.",
+    "src": "/assets/kwm/c9_timer.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -758,64 +744,15 @@ window.KWM_CLIPS = [
   "react": [],
   "caps": [
    {
-    "t0": 0.0,
-    "t1": 0.46,
-    "who": "Lecturer",
-    "text": "that you use."
-   },
-   {
-    "t0": 0.46,
-    "t1": 3.69,
-    "who": "Lecturer",
-    "text": "And you'll find that if you don't get the complexity low"
-   },
-   {
-    "t0": 3.69,
-    "t1": 7.3,
-    "who": "Lecturer",
-    "text": "enough, you just won't be able to complete--"
-   },
-   {
-    "t0": 7.3,
-    "t1": 11.95,
-    "who": "Lecturer",
-    "text": "your program won't be able to finish running within the time"
-   },
-   {
-    "t0": 11.95,
-    "t1": 13.26,
-    "who": "Lecturer",
-    "text": "that your problem set is do."
-   },
-   {
-    "t0": 13.26,
-    "t1": 13.76,
-    "who": "Lecturer",
-    "text": "Right?"
-   },
-   {
-    "t0": 13.76,
-    "t1": 16.66,
-    "who": "Lecturer",
-    "text": "Which is a bit of a problem."
-   },
-   {
-    "t0": 16.66,
-    "t1": 20.86,
-    "who": "Lecturer",
-    "text": "So that's something to keep in mind as you test your code."
-   },
-   {
-    "t0": 20.86,
+    "t0": 2.9,
     "t1": 22.0,
-    "who": "Lecturer",
-    "text": "The fact is that you will get large inputs to run your code."
+    "who": "",
+    "text": "[A reporter describes the cooking contest]"
    }
   ]
  },
  {
   "id": "c10",
-  "group": "lecture",
   "title": "The music is the lesson",
   "where": "Yale MUSI 112, Craig Wright's class",
   "len": 22.0,
