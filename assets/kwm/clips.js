@@ -32,16 +32,16 @@ window.KWM_CLIPS = [
    },
    {
     "id": "breath",
-    "label": "Loud breathing into a headset mic",
+    "label": "Breathing into a headset mic",
     "role": "reduce",
     "kind": "breath",
     "spans": [
      [
-      16.0,
-      24.0
+      19.5,
+      23.5
      ]
     ],
-    "why": "Someone breathes heavily into their microphone while D is talking. Nobody reacts, and it only gets in the way of the words.",
+    "why": "Someone breathes steadily into their microphone while D is talking. Nobody reacts, and it only gets in the way of the words.",
     "src": "/assets/kwm/c1_breath.mp3",
     "gainDb": 0.0,
     "harsh": false
@@ -164,8 +164,8 @@ window.KWM_CLIPS = [
   "orig": "/assets/kwm/c2_orig.mp3",
   "sounds": [
    {
-    "id": "baby",
-    "label": "A baby crying in the crowd",
+    "id": "child",
+    "label": "A child crying in the crowd",
     "role": "reduce",
     "kind": "crying",
     "spans": [
@@ -178,8 +178,8 @@ window.KWM_CLIPS = [
       19.0
      ]
     ],
-    "why": "Off-screen, and the keeper and the parrot carry on without a glance. Autistic adults name children crying among the sounds that are hardest to bear.",
-    "src": "/assets/kwm/c2_baby.mp3",
+    "why": "A toddler crying off-screen, and the keeper and the parrot carry on without a glance. Autistic adults name children crying among the sounds that are hardest to bear.",
+    "src": "/assets/kwm/c2_child.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -216,8 +216,8 @@ window.KWM_CLIPS = [
  },
  {
   "id": "c3",
-  "title": "Karaoke night at a club",
-  "where": "Rocker Enlisted Club, Kadena Air Base (U.S. Navy video)",
+  "title": "A packed club",
+  "where": "Amnesia, Ibiza, filmed by Hakken",
   "len": 22.0,
   "video": "/assets/kwm/c3.mp4",
   "poster": "/assets/kwm/c3.jpg",
@@ -230,19 +230,19 @@ window.KWM_CLIPS = [
     "kind": "glass",
     "spans": [
      [
-      3.4,
-      5.4
+      4.0,
+      5.6
      ],
      [
-      9.8,
-      11.8
+      12.2,
+      13.8
      ],
      [
-      15.6,
-      17.6
+      18.6,
+      20.2
      ]
     ],
-    "why": "Toasts at the bar, out of the picture. Nobody on screen turns to them, and the sharp clinks only cut across the song.",
+    "why": "Toasts at the bar behind the camera. Nobody on the floor turns to them, and the sharp clinks only cut across the music.",
     "src": "/assets/kwm/c3_glasses.mp3",
     "gainDb": 0.0,
     "harsh": false
@@ -250,8 +250,8 @@ window.KWM_CLIPS = [
   ],
   "inner": [
    {
-    "id": "song",
-    "label": "The song on stage",
+    "id": "music",
+    "label": "The music and the crowd",
     "role": "keep",
     "kind": "music",
     "spans": [
@@ -260,13 +260,13 @@ window.KWM_CLIPS = [
       22.0
      ]
     ],
-    "why": "The crowd holds up signs for the singers: the song is what everyone came for. A filter that turns music down would take the event away."
+    "why": "The DJ's set is what everyone came for: when the beat drops out, the whole floor throws its hands up and cheers. A filter that turns music down would take the night away."
    }
   ],
   "react": [
    {
-    "t": 6.0,
-    "text": "The crowd holds up signs for the singer"
+    "t": 11.0,
+    "text": "The crowd throws its hands up"
    }
   ],
   "caps": []
@@ -359,40 +359,41 @@ window.KWM_CLIPS = [
     "src": "/assets/kwm/c5_steps.mp3",
     "gainDb": 0.0,
     "harsh": false
-   }
-  ],
-  "inner": [
+   },
    {
     "id": "laughs",
     "label": "Studio audience laughing",
-    "role": "keep",
-    "kind": "voice",
-    "fixed": true,
+    "role": "reduce",
+    "kind": "laughter",
     "spans": [
      [
       0.0,
-      1.7
+      1.6
      ],
      [
-      5.2,
-      6.6
+      5.0,
+      6.5
      ],
      [
-      7.4,
-      13.2
+      7.0,
+      13.5
      ],
      [
-      15.0,
-      16.3
+      14.5,
+      17.5
      ],
      [
       18.0,
       22.5
      ]
     ],
-    "why": "The laughter is part of the scene's timing: it marks the joke and leaves room for the next line."
+    "why": "The audience in the studio, not anyone in the scene: Ross, Rachel and Chandler never hear it. Turned down, the lines come through more clearly, and the joke is still there on screen.",
+    "src": "/assets/kwm/c5_laughs.mp3",
+    "gainDb": 0.0,
+    "harsh": false
    }
   ],
+  "inner": [],
   "react": [
    {
     "t": 17.1,
@@ -463,7 +464,7 @@ window.KWM_CLIPS = [
     "spans": [
      [
       8.5,
-      12.5
+      11.0
      ]
     ],
     "why": "A restless tapping a few seats away. It carries nothing about the lecture and keeps pulling attention from the words.",
@@ -561,18 +562,18 @@ window.KWM_CLIPS = [
     "harsh": false
    },
    {
-    "id": "cutlery",
-    "label": "Cups and cutlery",
+    "id": "chatter",
+    "label": "Café chatter",
     "role": "reduce",
-    "kind": "dishes",
+    "kind": "voices",
     "spans": [
      [
-      18.8,
-      21.6
+      0.0,
+      22.0
      ]
     ],
-    "why": "Someone clearing a table. It belongs to the room, not to anything being said.",
-    "src": "/assets/kwm/c7_cutlery.mp3",
+    "why": "Other customers talking at their tables. Nobody here is meant to follow it, and it covers the answer.",
+    "src": "/assets/kwm/c7_chatter.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
@@ -688,26 +689,6 @@ window.KWM_CLIPS = [
   "orig": "/assets/kwm/c9_orig.mp3",
   "sounds": [
    {
-    "id": "pans",
-    "label": "Pans clattering",
-    "role": "reduce",
-    "kind": "dishes",
-    "spans": [
-     [
-      0.6,
-      2.6
-     ],
-     [
-      17.6,
-      19.6
-     ]
-    ],
-    "why": "Pans stacked somewhere in the kitchen, off camera. Sudden and sharp, and nobody turns to it.",
-    "src": "/assets/kwm/c9_pans.mp3",
-    "gainDb": 0.0,
-    "harsh": false
-   },
-   {
     "id": "hood",
     "label": "Extractor hood humming",
     "role": "reduce",
@@ -736,6 +717,22 @@ window.KWM_CLIPS = [
     ],
     "why": "A timer goes off somewhere, and nobody on screen goes to it or even looks up.",
     "src": "/assets/kwm/c9_timer.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "sizzle",
+    "label": "Oil sizzling in a pan",
+    "role": "reduce",
+    "kind": "sizzle",
+    "spans": [
+     [
+      17.6,
+      22.0
+     ]
+    ],
+    "why": "A pan frying off camera: a steady hiss under the report that nobody turns to.",
+    "src": "/assets/kwm/c9_sizzle.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
