@@ -49,7 +49,6 @@
   let ctx = null, master = null;
   let volume = savedVolume !== null && isFinite(Number(savedVolume)) ? Math.max(0, Math.min(1, Number(savedVolume))) : 0.7;
   let muted = store.get("kwm.muted") === "1";
-  let startReduced = store.get("kwm.startReduced") === "1";   // new clips open on Keep What Matters
   let stems = [];                 // {id, sound, buffer, gain, src, level}
   let running = false, startCtx = 0, startOffset = 0;
   let video = null;               // the clip's video: its clock
@@ -64,7 +63,7 @@
     prev: $('[data-act="prev"]'), next: $('[data-act="next"]'),
     num: $(".kwm-num"), title: $(".kwm-title"), where: $(".kwm-where"), warn: $(".kwm-warn"),
     versions: $(".kwm-versions"), vdesc: $(".kwm-vdesc"), lanes: $(".kwm-lanes"), why: $(".kwm-why"),
-    mix: $(".kwm-mix-body"), picker: document.querySelector(".kwm-picker"), pref: $(".kwm-pref input"),
+    mix: $(".kwm-mix-body"), picker: document.querySelector(".kwm-picker"),
   };
 
   // ---- sound ----
@@ -136,7 +135,6 @@
     if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
     stopSources(); stems = []; clip = c; custom = null;
     if (opts.version) version = opts.version;
-    else if (startReduced) version = "kwm";
     for (const b of document.querySelectorAll(".kwm-ctx")) b.setAttribute("aria-pressed", String(b === opts.from));
     root.classList.toggle("subsin", !!c.subsInVideo);   // subtitles already in the picture: no captions drawn over it
     const i = CLIPS.indexOf(c);
@@ -526,11 +524,6 @@
     if (!muted && volume === 0) { volume = 0.7; ui.vol.value = 70; } else muted = !muted;
     showVolume(); keepVolume();
   });
-  // "Start with reduced distractions": applies to the clips opened next, never to the one already chosen
-  if (ui.pref) {
-    ui.pref.checked = startReduced;
-    ui.pref.addEventListener("change", () => { startReduced = ui.pref.checked; store.set("kwm.startReduced", startReduced ? "1" : "0"); });
-  }
   showVolume();
 
   // captions on the video, on or off
@@ -584,6 +577,18 @@
 
   document.addEventListener("visibilitychange", () => { if (document.hidden && playing()) pause(true); });
   setInterval(() => { if (playing()) tick(); }, 250);   // a fallback when frames are throttled
+
+  // the lower page is folded under "Read more": a link to a part of it (the masthead's "Research proposal") opens it first
+  const more = document.getElementById("kp-more");
+  function unfold(hash) {
+    if (!more || !hash || hash.length < 2) return null;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target && more.contains(target) && !more.open) more.open = true;
+    return target;
+  }
+  for (const a of document.querySelectorAll('a[href^="#"]')) a.addEventListener("click", () => unfold(a.getAttribute("href")));
+  window.addEventListener("hashchange", () => unfold(location.hash));
+  if (location.hash) { const t = unfold(location.hash); if (t && more && more.contains(t)) requestAnimationFrame(() => t.scrollIntoView()); }
 
   choose(CLIPS[0].id);   // opens on clip 1, waiting for Play
 })();
