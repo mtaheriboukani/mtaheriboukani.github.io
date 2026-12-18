@@ -7,6 +7,7 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
 <div class="kp-head">
   <h1 class="kp-title">Keep What <em>Matters</em></h1>
   <p class="kp-sub">Learning Which Sounds Carry Meaning for Personalised, Accessible Media</p>
+  <p class="kp-intro">A siren can interrupt an interview or signal danger in a film. A keyboard can distract from a meeting or be part of a programming lesson. Can AI learn which sounds matter from their context?</p>
 </div>
 
 <figure class="kp-fig">
@@ -57,11 +58,16 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
         <p class="kwm-warn" hidden></p>
         <div class="kwm-versions" role="radiogroup" aria-label="Version of the sound"></div>
         <p class="kwm-vdesc" aria-live="polite"></p>
+        <label class="kwm-pref">
+          <input type="checkbox" aria-describedby="kwm-pref-note">
+          <span class="kwm-pref-box" aria-hidden="true"></span>
+          <span class="kwm-pref-text">Start with reduced distractions<small id="kwm-pref-note">New clips open on Keep What Matters. Saved in this browser only.</small></span>
+        </label>
       </div>
     </div>
 
     <div class="kwm-timeline">
-      <div class="kwm-lanes" tabindex="0" aria-label="Each sound in the clip, over time. Click to move through the clip; the left and right arrow keys move one second."></div>
+      <div class="kwm-lanes" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" aria-valuetext="0:00" aria-label="Timeline of the sounds in the clip. Arrow keys move one second, Page Up and Page Down five seconds."></div>
       <p class="kwm-legend"><span><i class="k"></i>kept</span><span><i class="d"></i>turned down</span><span><i class="s"></i>speech, from the captions</span><span><i class="e">&#9673;</i>people on screen react</span></p>
     </div>
 
@@ -74,13 +80,18 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
         <summary>Mix it yourself</summary>
         <div class="kwm-mix-body"></div>
       </details>
-      <p class="kwm-keys"><kbd>Space</kbd> play or pause <kbd>1</kbd>–<kbd class="to">4</kbd> versions <kbd>←</kbd> <kbd>→</kbd> move on the timeline</p>
+      <p class="kwm-keys"><kbd>Space</kbd> play or pause <kbd>1</kbd>–<kbd class="to">4</kbd> versions <kbd>←</kbd> <kbd class="to">→</kbd> one second on the timeline <kbd>Page Up</kbd> <kbd class="to">Page Down</kbd> five seconds</p>
     </div>
   </div>
   <figcaption class="kp-cap">
-    <p class="kp-cap-head"><i>Fig. 01</i><span aria-hidden="true">/</span>Manually mixed audio examples</p>
-    <p>Ten short clips from meetings, films, a TV comedy, lectures and everyday places: a zoo, a forest, a café and a kitchen. Every added sound was placed and mixed by hand, and a person chose what to keep: the samples show what the proposed model should learn to do, not what a model has done.</p>
-    <p>Each waveform is measured from that sound's own audio file and drawn at the level the chosen version gives it, on a square-root scale so that quiet sounds stay visible. Flat bars mark sounds that are part of the recording and have no file of their own.</p>
+    <p class="kp-cap-head"><i>Fig. 01</i><span aria-hidden="true">/</span>Interactive audio demonstrations</p>
+    <p>These ten examples were manually constructed to illustrate the proposed research. The four mixes demonstrate different approaches to audio adaptation. They are illustrative examples rather than outputs from a trained model.</p>
+    <p>Each waveform represents an individual sound. Switching between versions shows how its level changes. Select "Mix it yourself" to explore your own listening preferences. Sounds that are part of the original recording have no file of their own and are shown as flat bars. Every change can be undone.</p>
+    <details class="kp-fold kp-how">
+      <summary>How the waveforms are calculated</summary>
+      <p>Every added sound is its own audio file. Its peak level is measured in 1,000 short windows across the clip (in dBFS, from &minus;72 to 0) when the page is built. The page adds the gain the chosen version gives that sound: none in the Full mix; &minus;10 dB for everything except voices in Dialogue boost; &minus;30 dB for listed kinds (typing, phones, sirens, machines, hums, background voices and music) in Category filter; &minus;24 dB for sounds marked to reduce in Keep What Matters. The result is drawn on a square-root amplitude scale, so a sound turned down by 24 dB appears about a quarter as tall instead of disappearing.</p>
+      <p>The clip's own recording is drawn the same way. Sounds inside it, such as a viola in a lecture or laughter in a meeting, cannot be measured on their own, so they are shown as flat bars over the times they occur. The thin marks under the recording show where the captions have words.</p>
+    </details>
   </figcaption>
 </figure>
 
@@ -89,41 +100,97 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
   <div class="kwm-picker"></div>
 </section>
 
+<section class="kp-sec kp-contexts" aria-labelledby="kp-contexts-h">
+  <h2 id="kp-contexts-h">Same sound, different meanings</h2>
+  <p class="kp-sec-intro">The importance of a sound depends on what is happening in the scene. Explore how similar sounds can serve different purposes across contexts.</p>
+  <div class="kp-ctx-rows">
+    <div class="kp-ctx-row">
+      <h3>Keyboard typing</h3>
+      <button type="button" class="kwm-ctx" data-clip="c1" data-sound="typing" data-role="Reduce" aria-pressed="false">
+        <span class="kwm-ctx-thumb"></span>
+        <span class="kwm-ctx-body"><span class="kwm-ctx-role">Reduce</span><span class="kwm-ctx-n"></span><span class="kwm-ctx-text">Typing competes with a conversation during a meeting.</span></span>
+      </button>
+      <button type="button" class="kwm-ctx" data-clip="c8" data-sound="typing" data-role="Preserve" aria-pressed="false">
+        <span class="kwm-ctx-thumb"></span>
+        <span class="kwm-ctx-body"><span class="kwm-ctx-role">Preserve</span><span class="kwm-ctx-n"></span><span class="kwm-ctx-text">The lecturer's typing accompanies the programming demonstration.</span></span>
+      </button>
+    </div>
+    <div class="kp-ctx-row">
+      <h3>Laughter</h3>
+      <button type="button" class="kwm-ctx" data-clip="c5" data-sound="laughs" data-role="Reduce" aria-pressed="false">
+        <span class="kwm-ctx-thumb"></span>
+        <span class="kwm-ctx-body"><span class="kwm-ctx-role">Reduce</span><span class="kwm-ctx-n"></span><span class="kwm-ctx-text">Studio audience laughter accompanies the dialogue.</span></span>
+      </button>
+      <button type="button" class="kwm-ctx" data-clip="c1" data-sound="laughs" data-role="Preserve" aria-pressed="false">
+        <span class="kwm-ctx-thumb"></span>
+        <span class="kwm-ctx-body"><span class="kwm-ctx-role">Preserve</span><span class="kwm-ctx-n"></span><span class="kwm-ctx-text">Shared laughter communicates the team's reaction.</span></span>
+      </button>
+    </div>
+    <div class="kp-ctx-row">
+      <h3>Sirens</h3>
+      <button type="button" class="kwm-ctx" data-clip="c3" data-sound="ambulance" data-role="Reduce" aria-pressed="false">
+        <span class="kwm-ctx-thumb"></span>
+        <span class="kwm-ctx-body"><span class="kwm-ctx-role">Reduce</span><span class="kwm-ctx-n"></span><span class="kwm-ctx-text">A passing ambulance interrupts a conversation about bus fares.</span></span>
+      </button>
+      <button type="button" class="kwm-ctx" data-clip="c4" data-sound="siren" data-role="Preserve" aria-pressed="false">
+        <span class="kwm-ctx-thumb"></span>
+        <span class="kwm-ctx-body"><span class="kwm-ctx-role">Preserve</span><span class="kwm-ctx-n"></span><span class="kwm-ctx-text">The siren signals danger within the scene.</span></span>
+      </button>
+    </div>
+  </div>
+  <p class="kp-ctx-note">The sounds in each pair are different recordings of a similar kind of sound. Selecting one opens its clip in the player above on Keep What Matters, a second before the sound begins; press Play to listen.</p>
+</section>
+
 <section class="kp-sec kp-research" id="research" aria-labelledby="kp-research-h">
   <p class="kp-kicker" id="kp-research-h">The research proposal, in short</p>
   <div class="kp-cols">
     <article>
       <h2>The problem</h2>
-      <p>Background sound can bury speech for hard-of-hearing viewers and can be distressing for many autistic viewers. Captions describe sounds, but they cannot make a scene quieter.</p>
-      <p>Today's tools act on whole categories: they boost dialogue, or mute every siren. So they also remove the sounds a story depends on, such as the siren that warns of danger or the typing a lecturer is demonstrating.</p>
+      <p>Competing sounds can make speech difficult to follow for hard-of-hearing viewers and create overwhelming experiences for some autistic viewers. Captions can describe these sounds, but they cannot reduce their intensity.</p>
+      <p>Existing approaches often prioritise dialogue or suppress predefined sound categories, even when those sounds carry essential information. A siren, for example, may interrupt one scene and explain the next.</p>
     </article>
     <article>
-      <h2>The idea</h2>
-      <p>Sounds add together instead of hiding one another, so a mixture can be built with every source known. Removing one source and checking whether the scene still makes sense gives a label: does this sound matter here?</p>
-      <p>A model trained on such labels, using what each sound is, who makes it and where the people on screen look, could keep what matters and turn the rest down, with every change shown to the viewer and reversible.</p>
+      <h2>The proposed approach</h2>
+      <p>This project investigates whether AI can learn sound importance from audiovisual context. Controlled audio mixtures allow individual sounds to be removed and their contribution to comprehension to be investigated.</p>
+      <p>The proposed system will explore how visual events, sound sources and scene context can guide sound separation, preserving meaningful information while allowing viewers to personalise their listening experience.</p>
     </article>
   </div>
-  <article class="kp-read">
-    <h2>How to read the samples</h2>
+  <article class="kp-read kp-eval">
+    <h2>How will we evaluate it?</h2>
+    <p class="kp-eval-note">Planned for the doctoral project; no studies have been carried out yet.</p>
     <dl>
-      <div><dt>Four versions</dt><dd>Original, Dialogue boost and Category filter show what today's approaches do; Keep What Matters shows the aim.</dd></div>
-      <div><dt>The same sound, two meanings</dt><dd>Typing is turned down in clip 1, where nobody notices it, and kept in clip 8, where it is the demonstration. Laughter is kept in clip 1, where the people in the room laugh together, and turned down in clip 5, where it comes from a studio audience the characters never hear. Music is kept in clips 2 and 10, where it is the point of the scene, yet a filter that mutes music would silence both. A category filter treats each case the same way.</dd></div>
-      <div><dt>You stay in control</dt><dd>Every change is shown in the timeline and can be undone: "Mix it yourself" sets any level by hand.</dd></div>
+      <div><dt>Comprehension</dt><dd>Can viewers still understand essential information after audio adaptation?</dd></div>
+      <div><dt>Listening comfort</dt><dd>Does adaptation reduce perceived distraction and sensory discomfort?</dd></div>
+      <div><dt>Personalisation</dt><dd>How do preferred sound levels vary between viewers and situations?</dd></div>
+      <div><dt>Technical performance</dt><dd>How accurately can the model identify and separate important sounds?</dd></div>
     </dl>
+    <p class="kp-eval-people">Autistic and hard-of-hearing participants will contribute to the design and evaluation of the proposed system, helping shape what accessible listening means in practice.</p>
   </article>
-  <p class="kp-lead">It builds on <a href="/portfolio/earwitness/">EarWitness</a> (who made which sound) and <a href="/portfolio/gaze/">W<sup>3</sup>Gaze VQA</a> (who looks at what): a sound that people on screen turn to is often a sound that matters.</p>
 </section>
 
 <section class="kp-sec kp-credits" aria-labelledby="kp-credits-h">
   <h2 id="kp-credits-h">Sources and licences</h2>
   <div class="kp-credit-text">
-    <p>Clip 1: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a>, meeting IS1007d, CC BY 4.0. Clip 2: <a href="https://commons.wikimedia.org/wiki/File:Disney%27s_Animal_Kingdom40.ogv">"Disney's Animal Kingdom40"</a> by Matanya, CC BY 3.0 (the parrot sings "(How Much Is) That Doggie in the Window?" by Bob Merrill). Clip 3: <a href="https://commons.wikimedia.org/wiki/File:A_walk_with_the_Tigress.webm">"A walk with the Tigress"</a> by Ismail Shariff, CC BY 3.0; the film's music is left out, and every sound in the clip was added by hand from other recordings. Clip 4: <a href="https://mango.blender.org/">Tears of Steel</a>, (CC) Blender Foundation | mango.blender.org, CC BY 3.0. Clip 5: <i>Friends</i>, season 5 episode 16, "The One with the Cop", Warner Bros. Television: a short excerpt shown for research illustration only; we separated the studio laughter from the lines by signal processing, so it can be turned down. Clip 7: <a href="https://commons.wikimedia.org/wiki/File:Opening_koffiehuis_De_Branderij.webm">"Opening koffiehuis De Branderij"</a> by AAVISIE, CC BY 3.0. Clip 9: <a href="https://commons.wikimedia.org/wiki/File:260121-TOK-PACSPOT-DFAC_COOKING_CONTEST-_CEPPI-NO_GRAPHICS_(995863).webm">"DFAC cooking contest"</a>, U.S. Navy AFN Tokyo video by Seaman Nicholas Ceppi, public domain. Clips 2, 7 and 9 were cut to 22 seconds and given added sounds. Clips 6 and 8: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">18.06</a> (Gilbert Strang) and <a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">6.0001</a> (Ana Bell), CC BY-NC-SA 4.0; clip 10: <a href="https://oyc.yale.edu/music/musi-112/lecture-2">Open Yale Courses, MUSI 112</a> (Craig Wright, with Jacob Adams on viola), CC BY-NC-SA 3.0. Each lecture clip is a 22-second cut with sounds added, shared under the same licence as its course; the captions come from the courses' transcripts. Clips without a transcript have short descriptions in brackets instead of words.</p>
-    <p>Added sounds from Wikimedia Commons: "Laptop keyboard" (russiandoll, public domain), "Typing – Model M 1986" (Raymangold22, CC0), "Heavy breathing 3" (ezwa, public domain), "Slam closet door", "Drag chair 5" and "Drag chair far" (Gravity Sound, CC BY 4.0), "Dull thud" (gregoryweir, public domain), "Knocking on wood or door" (stephan, public domain), "Coffee grinder" (smijen, public domain), "Espresso machine" (hugh, public domain), "Cafe ambiance" (Marble Toast, CC0), "Frying fries going in and out of oil" (ezwa, public domain), "Jungle Babbler (Turdoides striata) from Ezhimala" (Manoj Karingamadathil, CC BY-SA 4.0; our cut of it is shared under the same licence), "Pavo cristatus (call)" (Ke4roh, public domain), "Land Rover Defender - engine and exhaust sound" (Land Rover Defender Tunisie, CC BY 3.0), "Auslösegeräusch SLR Serienaufnahme bis Puffer voll" (Smial, CC0). From the Internet Archive: <a href="https://archive.org/details/toddler-crying-d.-d.-teoli-jr">"Toddler Crying"</a> (D. D. Teoli Jr, Public Domain Mark).</p>
-    <p>The siren, the extractor hood and the timer are synthesised; the footsteps and the pencil taps are built from the thud and knock recordings; the students' chatter is built from AMI voices. Typefaces: Newsreader, Manrope and IBM Plex Mono, each under the SIL Open Font License.</p>
-    <p>No data about visitors is collected.</p>
+    <details class="kp-fold">
+      <summary>Video sources and licences</summary>
+      <p>Clip 1: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">6.0001</a> (Ana Bell), CC BY-NC-SA 4.0. Clip 2: <a href="https://oyc.yale.edu/music/musi-112/lecture-2">Open Yale Courses, MUSI 112</a> (Craig Wright, with Jacob Adams on viola), CC BY-NC-SA 3.0. Clip 6: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">18.06</a> (Gilbert Strang), CC BY-NC-SA 4.0. Each lecture clip is a 22-second cut with sounds added, shared under the same licence as its course; their captions come from the courses' transcripts.</p>
+      <p>Clip 3: <a href="https://commons.wikimedia.org/wiki/File:Cable_News_street_interview_about_%242_scheme_(20250221172816).webm">"Cable News street interview about $2 scheme"</a> by HingWahStreet, CC BY 4.0, as an English-subtitled excerpt mixed with a trimmed and filtered cut of <a href="https://commons.wikimedia.org/wiki/File:Ambulance_responding_sirens_in_Edinburgh_(2019).webm">"Ambulance responding sirens in Edinburgh (2019)"</a> by Kevin.B, CC BY-SA 4.0. The mixed clip is shared under CC BY-SA 4.0. For this page the top of the picture was cropped, and the ambulance was separated from the interview so that it can be turned down on its own.</p>
+      <p>Clip 4: <a href="https://commons.wikimedia.org/wiki/File:Disney%27s_Animal_Kingdom40.ogv">"Disney's Animal Kingdom40"</a> by Matanya, CC BY 3.0 (the parrot sings "(How Much Is) That Doggie in the Window?" by Bob Merrill). Clip 7: <a href="https://commons.wikimedia.org/wiki/File:Opening_koffiehuis_De_Branderij.webm">"Opening koffiehuis De Branderij"</a> by AAVISIE, CC BY 3.0. Clip 9: <a href="https://commons.wikimedia.org/wiki/File:260121-TOK-PACSPOT-DFAC_COOKING_CONTEST-_CEPPI-NO_GRAPHICS_(995863).webm">"DFAC cooking contest"</a>, U.S. Navy AFN Tokyo video by Seaman Nicholas Ceppi, public domain. Clips 4, 7 and 9 were cut to 22 seconds and given added sounds.</p>
+      <p>Clip 5: <i>Friends</i>, season 5 episode 16, "The One with the Cop", Warner Bros. Television: a short excerpt shown for research illustration only. Clip 8: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a>, meeting IS1007d, CC BY 4.0. Clip 10: <a href="https://mango.blender.org/">Tears of Steel</a>, (CC) Blender Foundation | mango.blender.org, CC BY 3.0. Clips without a transcript have short descriptions in brackets instead of words.</p>
+    </details>
+    <details class="kp-fold">
+      <summary>Audio sources and licences</summary>
+      <p>Added sounds from Wikimedia Commons: "Laptop keyboard" (russiandoll, public domain), "Typing – Model M 1986" (Raymangold22, CC0), "Heavy breathing 3" (ezwa, public domain), "Slam closet door", "Drag chair 5" and "Drag chair far" (Gravity Sound, CC BY 4.0), "Dull thud" (gregoryweir, public domain), "Knocking on wood or door" (stephan, public domain), "Coffee grinder" (smijen, public domain), "Espresso machine" (hugh, public domain), "Cafe ambiance" (Marble Toast, CC0). From the Internet Archive: <a href="https://archive.org/details/toddler-crying-d.-d.-teoli-jr">"Toddler Crying"</a> (D. D. Teoli Jr, Public Domain Mark). The ambulance in clip 3 is credited with its video above.</p>
+      <p>The air-raid siren, the extractor hood and the timer are synthesised; the footsteps and the pencil taps are built from the thud and knock recordings; the students' chatter is built from AMI voices. In clip 3 the ambulance was separated by subtracting the original interview recording, aligned in time, from the mixed clip. In clip 5 the studio laughter was separated from the lines by signal processing, so it can be turned down.</p>
+    </details>
+    <details class="kp-fold">
+      <summary>Additional credits</summary>
+      <p>Typefaces: Newsreader, Manrope and IBM Plex Mono, each under the SIL Open Font License.</p>
+      <p>No data about visitors is collected. Your listening preferences (volume, mute and the reduced-distractions option) are kept only in your own browser.</p>
+    </details>
   </div>
 </section>
 
-<script src="/assets/kwm/clips.js?v=5"></script>
-<script src="/assets/kwm/peaks.js?v=5"></script>
-<script src="/assets/kwm/kwm.js?v=5"></script>
+<script src="/assets/kwm/clips.js?v=6"></script>
+<script src="/assets/kwm/peaks.js?v=6"></script>
+<script src="/assets/kwm/kwm.js?v=6"></script>

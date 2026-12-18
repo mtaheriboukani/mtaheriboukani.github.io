@@ -9,12 +9,19 @@
   const CLIPS = window.KWM_CLIPS, PEAKS = window.KWM_PEAKS || {};
 
   const VERSIONS = [
-    { id: "original", name: "Original mix", text: "Every sound as it was mixed: the clip's own sound plus the sounds added to it." },
-    { id: "dialogue", name: "Dialogue boost", text: "What speech-enhancement tools do: voices stay, everything else is turned down by the same amount (10 dB), whether it matters or not." },
-    { id: "category", name: "Category filter", text: "What category tools do: every sound of a listed type (typing, phones, sirens, machines, hums, background voices, music) is nearly muted wherever it occurs." },
-    { id: "kwm", name: "Keep What Matters", text: "The aim of the project: sounds that carry the scene's meaning stay, the rest are turned down (24 dB). Here a person made the choices by hand." },
+    { id: "original", name: "Full mix", text: "The complete recording with all added sounds at their original mixed levels." },
+    { id: "dialogue", name: "Dialogue boost", text: "Prioritises speech by reducing competing sounds." },
+    { id: "category", name: "Category filter", text: "Reduces predefined sound categories regardless of their role in the scene." },
+    { id: "kwm", name: "Keep What Matters", text: "Preserves sounds that carry meaning in the scene while reducing potential distractions." },
   ];
   const FILTERED = { typing: 1, phone: 1, siren: 1, machine: 1, hum: 1, voices: 1, music: 1 };
+  const LITTLE_SPEECH = "This clip has little speech, so dialogue enhancement has limited relevance here.";
+  const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // preferences kept in this browser only (nothing is sent anywhere)
+  const store = {
+    get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage blocked: not remembered */ } },
+  };
   const KIND_NAME = { typing: "typing", phone: "phones", siren: "sirens", machine: "machines", hum: "hums", voices: "background voices", music: "music" };
 
   // ---- small helpers ----
@@ -38,7 +45,11 @@
   // ---- state ----
   let clip = null, version = "original";
   let custom = null;              // {sound id: dB} once "Mix it yourself" is touched
-  let ctx = null, master = null, volume = 0.7, muted = false;
+  const savedVolume = store.get("kwm.volume");
+  let ctx = null, master = null;
+  let volume = savedVolume !== null && isFinite(Number(savedVolume)) ? Math.max(0, Math.min(1, Number(savedVolume))) : 0.7;
+  let muted = store.get("kwm.muted") === "1";
+  let startReduced = store.get("kwm.startReduced") === "1";   // new clips open on Keep What Matters
   let stems = [];                 // {id, sound, buffer, gain, src, level}
   let running = false, startCtx = 0, startOffset = 0;
   let video = null;               // the clip's video: its clock
@@ -53,7 +64,7 @@
     prev: $('[data-act="prev"]'), next: $('[data-act="next"]'),
     num: $(".kwm-num"), title: $(".kwm-title"), where: $(".kwm-where"), warn: $(".kwm-warn"),
     versions: $(".kwm-versions"), vdesc: $(".kwm-vdesc"), lanes: $(".kwm-lanes"), why: $(".kwm-why"),
-    mix: $(".kwm-mix-body"), picker: document.querySelector(".kwm-picker"),
+    mix: $(".kwm-mix-body"), picker: document.querySelector(".kwm-picker"), pref: $(".kwm-pref input"),
   };
 
   // ---- sound ----
@@ -115,13 +126,19 @@
   }
   const audioTime = () => startOffset + (ctx.currentTime - startCtx);
 
-  // ---- choosing a clip ----
-  async function choose(id, autoplay) {
+  // ---- choosing a clip: it loads and waits for Play (never plays by itself) ----
+  // opts: version (an explicit choice), at (seconds to start from), focus (move the focus to Play), from (a comparison button)
+  async function choose(id, opts) {
+    opts = opts || {};
     const c = CLIPS.find((x) => x.id === id) || CLIPS[0];
     const token = ++loadToken;
     pause();
     if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
     stopSources(); stems = []; clip = c; custom = null;
+    if (opts.version) version = opts.version;
+    else if (startReduced) version = "kwm";
+    for (const b of document.querySelectorAll(".kwm-ctx")) b.setAttribute("aria-pressed", String(b === opts.from));
+    root.classList.toggle("subsin", !!c.subsInVideo);   // subtitles already in the picture: no captions drawn over it
     const i = CLIPS.indexOf(c);
     for (const b of ui.picker.querySelectorAll(".kwm-pick")) b.setAttribute("aria-pressed", String(b.dataset.id === c.id));
     ui.num.textContent = `${two(i + 1)} / ${two(CLIPS.length)}`;
@@ -129,15 +146,14 @@
     ui.title.textContent = c.title;
     ui.where.textContent = c.where;
     ui.prev.disabled = i === 0; ui.next.disabled = i === CLIPS.length - 1;
-    const harsh = c.sounds.filter((s) => s.harsh).map((s) => s.label.toLowerCase());
-    ui.warn.hidden = !harsh.length;
-    ui.warn.replaceChildren();
-    if (harsh.length) ui.warn.append(el("b", { text: "Loud" }), document.createTextNode(` This clip has a loud sound: ${harsh.join(", ")}.`));
+    ui.warn.hidden = !c.warn;
+    ui.warn.textContent = c.warn || "";
     ui.labels.replaceChildren();
     ui.labels.classList.toggle("grid", !!c.grid);
     if (c.grid) for (const [n, x, y] of [["A", 1, 1], ["B", 51, 1], ["C", 1, 51], ["D", 51, 51]])
       ui.labels.append(el("span", { style: `left:calc(${x}% + 6px);top:calc(${y}% + 6px)`, text: n }));
     ui.seek.max = c.len; ui.seek.value = 0;
+    ui.lanes.setAttribute("aria-valuemax", String(Math.floor(c.len))); ui.lanes.dataset.sec = "";
     buildLanes(); buildMix(); showVersion();
     draw(0);
     veil("Loading the clip…", "busy");
@@ -157,8 +173,9 @@
       applyGains();
       for (const b of [ui.play, ui.restart]) b.disabled = false;
       ui.seek.disabled = false;
-      if (autoplay) play();
-      else veil("Play", "play");
+      if (opts.at) { video.currentTime = Math.min(c.len - 0.1, opts.at); draw(opts.at); }
+      veil("Play", "play");
+      if (opts.focus) ui.play.focus({ preventScroll: true });
     } catch (e) {
       if (token === loadToken) veil("This clip's sound could not be loaded in this browser.", "busy");
     }
@@ -237,6 +254,12 @@
     ui.seek.style.setProperty("--p", `${(100 * t / clip.len).toFixed(2)}%`);
     const ph = ui.lanes.querySelector(".kwm-playhead");
     if (ph) ph.style.left = `${(100 * Math.max(0, Math.min(1, t / clip.len))).toFixed(3)}%`;
+    const sec = String(Math.floor(t));
+    if (ui.lanes.dataset.sec !== sec) {
+      ui.lanes.dataset.sec = sec;
+      ui.lanes.setAttribute("aria-valuenow", sec);
+      ui.lanes.setAttribute("aria-valuetext", `${fmt(t)} of ${fmt(clip.len)}`);
+    }
     const ownRow = rows[0] && rows[0].own ? rows[0] : null;
     if (ownRow) { const g = fmtDb(ownLevel(t)); if (ownRow.out.textContent !== g) ownRow.out.textContent = g; }
     // on the video: the sounds playing now and what this version does to them, then who says what
@@ -246,7 +269,7 @@
       const k = stateOf(s);
       lines.push(`<span class="tag ${k}">[${s.label}${k === "keep" ? "" : " · turned down"}]</span>`);
     }
-    const caps = clip.caps.filter((c) => t >= c.t0 && t < Math.max(c.t1, c.t0 + 1.2)).slice(-2);
+    const caps = clip.subsInVideo ? [] : clip.caps.filter((c) => t >= c.t0 && t < Math.max(c.t1, c.t0 + 1.2)).slice(-2);
     for (const c of caps) lines.push(`<span>${c.who ? `<b>${c.who}:</b>` : ""}${escapeHtml(c.text)}</span>`);
     const html = lines.join("");
     if (ui.cap.dataset.html !== html) { ui.cap.innerHTML = html; ui.cap.dataset.html = html; }
@@ -361,7 +384,7 @@
     const g = gainFor(s);
     if (custom && s.id in custom) return `Your own level: ${fmtDb(g)}.`;
     switch (version) {
-      case "original": return "Left as it was mixed.";
+      case "original": return "At its original mixed level.";
       case "dialogue": return s.kind === "voice" ? "Voices stay." : "It isn't speech, so it is turned down with everything else.";
       case "category": return FILTERED[s.kind] ? `"${KIND_NAME[s.kind]}" is on the list, so it is nearly muted here, even when it matters.` : "Not on the list, so it stays.";
       default: return s.why;
@@ -407,7 +430,9 @@
       b.setAttribute("aria-checked", String(on)); b.tabIndex = (custom ? b.dataset.v === version : on) ? 0 : -1;
     }
     const v = VERSIONS.find((x) => x.id === version);
-    ui.vdesc.textContent = custom ? "Your own mix: each sound at the level you set." : v.text;
+    let text = custom ? "Your own mix: each sound at the level you set." : v.text;
+    if (!custom && version === "dialogue" && clip && clip.littleSpeech) text += ` ${LITTLE_SPEECH}`;
+    ui.vdesc.textContent = text;
     applyGains(); paintLanes(); buildWhy();
     if (!fromSliders) for (const inp of ui.mix.querySelectorAll("input")) {
       const s = clip.sounds.find((x) => x.id === inp.getAttribute("data-id"));
@@ -443,23 +468,41 @@
       el("span", { class: "kwm-pick-t", text: c.title }),
       el("span", { class: "kwm-pick-w", text: c.where }),
     ]);
-    b.setAttribute("aria-label", `Clip ${i + 1}: ${c.title}. ${c.where}`);
+    b.setAttribute("aria-label", `Clip ${i + 1}: ${c.title}. ${c.where}.${c.warn ? " " + c.warn : ""}`);
     b.addEventListener("click", () => { pick(c.id); });
     ui.picker.append(b);
   });
-  // a clip chosen by the visitor plays at once, and the console comes back into view
-  function pick(id) {
-    choose(id, true);
+  // a clip chosen by the visitor loads (it waits for Play), and the console comes back into view
+  function toPlayer() {
     const r = root.getBoundingClientRect();
-    if (r.top < 0 || r.top > window.innerHeight * 0.5) root.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (r.top < 0 || r.top > window.innerHeight * 0.5) root.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+  }
+  function pick(id) { choose(id); toPlayer(); }
+
+  // "Same sound, different meanings": a button loads its clip on Keep What Matters, a second before that sound begins
+  // (its longest marked span), and waits for Play. The same single player; nothing plays by itself.
+  for (const b of document.querySelectorAll(".kwm-ctx")) {
+    const c = CLIPS.find((x) => x.id === b.dataset.clip);
+    const s = c && [...c.inner, ...c.sounds].find((x) => x.id === b.dataset.sound);
+    if (!s) { b.hidden = true; continue; }
+    const span = s.spans.reduce((a, q) => (q[1] - q[0] > a[1] - a[0] ? q : a));
+    const at = Math.max(0, Math.round((span[0] - 1) * 10) / 10);
+    const n = CLIPS.indexOf(c) + 1;
+    const thumb = b.querySelector(".kwm-ctx-thumb");
+    if (thumb) thumb.append(el("img", { src: c.poster, alt: "", loading: "lazy" }));
+    const cn = b.querySelector(".kwm-ctx-n");
+    if (cn) cn.textContent = `${two(n)} · ${c.title}`;
+    const say = b.querySelector(".kwm-ctx-text");
+    b.setAttribute("aria-label", `${b.dataset.role}. Clip ${n}, ${c.title}: ${say ? say.textContent : ""} Opens the clip on Keep What Matters at ${fmt(at)}.`);
+    b.addEventListener("click", () => { choose(c.id, { version: "kwm", at, focus: true, from: b }); toPlayer(); });
   }
 
   ui.play.addEventListener("click", toggle);
   ui.restart.addEventListener("click", () => seekTo(0));
   ui.veil.addEventListener("click", () => { if (!ui.veil.classList.contains("busy")) { play(); ui.screen.focus({ preventScroll: true }); } });
   ui.media.addEventListener("click", () => { if (playing()) pause(true); });
-  ui.prev.addEventListener("click", () => { const i = CLIPS.indexOf(clip); if (i > 0) choose(CLIPS[i - 1].id, true); });
-  ui.next.addEventListener("click", () => { const i = CLIPS.indexOf(clip); if (i < CLIPS.length - 1) choose(CLIPS[i + 1].id, true); });
+  ui.prev.addEventListener("click", () => { const i = CLIPS.indexOf(clip); if (i > 0) choose(CLIPS[i - 1].id); });
+  ui.next.addEventListener("click", () => { const i = CLIPS.indexOf(clip); if (i < CLIPS.length - 1) choose(CLIPS[i + 1].id); });
 
   ui.seek.addEventListener("pointerdown", () => { dragging = true; });
   ui.seek.addEventListener("input", () => { dragging = true; seekTo(Number(ui.seek.value)); });
@@ -476,11 +519,18 @@
     ui.vol.style.setProperty("--p", `${off ? 0 : Math.round(volume * 100)}%`);
   }
   ui.vol.value = Math.round(volume * 100);
+  const keepVolume = () => { store.set("kwm.volume", String(volume)); store.set("kwm.muted", muted ? "1" : "0"); };
   ui.vol.addEventListener("input", () => { volume = Number(ui.vol.value) / 100; muted = false; showVolume(); });
+  ui.vol.addEventListener("change", keepVolume);
   ui.mute.addEventListener("click", () => {
     if (!muted && volume === 0) { volume = 0.7; ui.vol.value = 70; } else muted = !muted;
-    showVolume();
+    showVolume(); keepVolume();
   });
+  // "Start with reduced distractions": applies to the clips opened next, never to the one already chosen
+  if (ui.pref) {
+    ui.pref.checked = startReduced;
+    ui.pref.addEventListener("change", () => { startReduced = ui.pref.checked; store.set("kwm.startReduced", startReduced ? "1" : "0"); });
+  }
   showVolume();
 
   // captions on the video, on or off
@@ -512,9 +562,12 @@
   ui.lanes.addEventListener("pointerdown", (e) => { if (!clip || !video) return; laneSeek(e); try { ui.lanes.setPointerCapture(e.pointerId); } catch (err) { /* no such pointer: a click is enough */ } });
   ui.lanes.addEventListener("pointermove", (e) => { if (ui.lanes.hasPointerCapture(e.pointerId)) laneSeek(e); });
   ui.lanes.addEventListener("keydown", (e) => {
-    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!d || !clip || !video || e.target !== ui.lanes) return;
-    e.preventDefault(); seekTo(now() + d);
+    if (!clip || !video || e.target !== ui.lanes || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key, t = now();
+    const to = k === "ArrowRight" || k === "ArrowUp" ? t + 1 : k === "ArrowLeft" || k === "ArrowDown" ? t - 1
+      : k === "PageUp" ? t + 5 : k === "PageDown" ? t - 5 : k === "Home" ? 0 : k === "End" ? clip.len : null;
+    if (to === null) return;
+    e.preventDefault(); seekTo(to);
   });
   if (window.ResizeObserver) new ResizeObserver(() => { if (clip) paintLanes(); }).observe(ui.lanes);
   else window.addEventListener("resize", () => { if (clip) paintLanes(); });
@@ -524,12 +577,13 @@
   root.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = e.target.tagName;
-    if (/^[1-4]$/.test(e.key) && tag !== "INPUT") { setVersion(VERSIONS[Number(e.key) - 1].id); return; }
-    if (e.key === " " && !/^(BUTTON|INPUT|SUMMARY|A)$/.test(tag)) { e.preventDefault(); if (!ui.play.disabled) toggle(); }
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(tag) || e.target.isContentEditable) return;
+    if (/^[1-4]$/.test(e.key)) { setVersion(VERSIONS[Number(e.key) - 1].id); return; }
+    if (e.key === " " && !/^(BUTTON|SUMMARY|A)$/.test(tag)) { e.preventDefault(); if (!ui.play.disabled) toggle(); }
   });
 
   document.addEventListener("visibilitychange", () => { if (document.hidden && playing()) pause(true); });
   setInterval(() => { if (playing()) tick(); }, 250);   // a fallback when frames are throttled
 
-  choose(CLIPS[1].id, false);   // opens on clip 2 (the parrot at the zoo), waiting for Play
+  choose(CLIPS[0].id);   // opens on clip 1, waiting for Play
 })();
