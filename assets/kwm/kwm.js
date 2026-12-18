@@ -1,17 +1,18 @@
 /* Keep What Matters: hand-mixed samples of what the proposed model should do.
    Every clip is a silent video plus its own sound and the sounds added to it, as separate audio files. Web Audio plays
-   them in step with the video; the four versions only change how loud each one is. Nothing here is decided by a model. */
+   them in step with the video; the four versions only change how loud each one is. Nothing here is decided by a model.
+   The timeline draws each file's real waveform (peaks.js, measured from the audio) at the level the version gives it. */
 (function () {
   "use strict";
   const root = document.getElementById("kwm");
   if (!root || !window.KWM_CLIPS) return;
-  const CLIPS = window.KWM_CLIPS;
+  const CLIPS = window.KWM_CLIPS, PEAKS = window.KWM_PEAKS || {};
 
   const VERSIONS = [
-    { id: "original", name: "Original", sub: "as recorded", text: "Every sound as it was mixed: the clip's own sound plus the sounds added to it." },
-    { id: "dialogue", name: "Dialogue boost", sub: "voices first", text: "What speech-enhancement tools do: voices stay, everything else is turned down by the same amount (10 dB), whether it matters or not." },
-    { id: "category", name: "Category filter", sub: "mutes by type", text: "What category tools do: every sound of a listed type (typing, phones, sirens, machines, hums, background voices, music) is nearly muted wherever it occurs." },
-    { id: "kwm", name: "Keep What Matters", sub: "keeps the sounds that carry meaning", text: "The aim of the project: sounds that carry the scene's meaning stay, the rest are turned down (24 dB). Here a person made the choices by hand." },
+    { id: "original", name: "Original mix", text: "Every sound as it was mixed: the clip's own sound plus the sounds added to it." },
+    { id: "dialogue", name: "Dialogue boost", text: "What speech-enhancement tools do: voices stay, everything else is turned down by the same amount (10 dB), whether it matters or not." },
+    { id: "category", name: "Category filter", text: "What category tools do: every sound of a listed type (typing, phones, sirens, machines, hums, background voices, music) is nearly muted wherever it occurs." },
+    { id: "kwm", name: "Keep What Matters", text: "The aim of the project: sounds that carry the scene's meaning stay, the rest are turned down (24 dB). Here a person made the choices by hand." },
   ];
   const FILTERED = { typing: 1, phone: 1, siren: 1, machine: 1, hum: 1, voices: 1, music: 1 };
   const KIND_NAME = { typing: "typing", phone: "phones", siren: "sirens", machine: "machines", hum: "hums", voices: "background voices", music: "music" };
@@ -20,6 +21,8 @@
   const $ = (sel) => root.querySelector(sel);
   const db = (d) => Math.pow(10, d / 20);
   const fmt = (t) => `0:${String(Math.max(0, Math.floor(t))).padStart(2, "0")}`;
+  const two = (n) => String(n).padStart(2, "0");
+  const fmtDb = (g) => (g === 0 ? "0 dB" : `${g > 0 ? "+" : "−"}${Math.abs(Math.round(g))} dB`);
   function el(tag, attrs, kids) {
     const n = document.createElement(tag);
     for (const k in attrs || {}) {
@@ -30,34 +33,37 @@
     for (const c of kids || []) n.append(c);
     return n;
   }
-  const EYE = '<svg viewBox="0 0 20 14" width="18" height="13" aria-hidden="true"><path d="M1 7s3.3-5.5 9-5.5S19 7 19 7s-3.3 5.5-9 5.5S1 7 1 7z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="7" r="2.6" fill="currentColor"/></svg>';
+  const EYE = '<svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><path d="M1 7s3.3-5.5 9-5.5S19 7 19 7s-3.3 5.5-9 5.5S1 7 1 7z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="7" r="2.4" fill="currentColor"/></svg>';
 
   // ---- state ----
   let clip = null, version = "original";
   let custom = null;              // {sound id: dB} once "Mix it yourself" is touched
-  let ctx = null, master = null, volume = 0.7;
+  let ctx = null, master = null, volume = 0.7, muted = false;
   let stems = [];                 // {id, sound, buffer, gain, src, level}
   let running = false, startCtx = 0, startOffset = 0;
   let video = null;               // the clip's video: its clock
   let loadToken = 0, raf = 0, dragging = false;
+  let rows = [];                  // the timeline's rows: {own, sound, inner, canvas, out, peaks}
 
   const ui = {
     screen: $(".kwm-screen"), media: $(".kwm-media"), labels: $(".kwm-labels"), cap: $(".kwm-cap"), veil: $(".kwm-veil"),
-    veilText: $(".kwm-veil span"), veilNote: $(".kwm-veil small"),
+    veilText: $(".kwm-veil-text"),
     play: $('[data-act="toggle"]'), restart: $('[data-act="restart"]'), seek: $(".kwm-seek"), time: $(".kwm-time-now"),
-    vol: $(".kwm-vol input"), prev: $('[data-act="prev"]'), next: $('[data-act="next"]'),
-    where: $(".kwm-where"), warn: $(".kwm-warn"),
+    mute: $('[data-act="mute"]'), vol: $(".kwm-vol"), cc: $('[data-act="cc"]'), full: $('[data-act="full"]'),
+    prev: $('[data-act="prev"]'), next: $('[data-act="next"]'),
+    num: $(".kwm-num"), title: $(".kwm-title"), where: $(".kwm-where"), warn: $(".kwm-warn"),
     versions: $(".kwm-versions"), vdesc: $(".kwm-vdesc"), lanes: $(".kwm-lanes"), why: $(".kwm-why"),
-    mix: $(".kwm-mix-body"), picker: $(".kwm-picker"),
+    mix: $(".kwm-mix-body"), picker: document.querySelector(".kwm-picker"),
   };
 
   // ---- sound ----
+  const outLevel = () => (muted ? 0 : volume * volume);
   function audio() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       ctx = new AC();
       master = ctx.createGain();
-      master.gain.value = volume * volume;
+      master.gain.value = outLevel();
       master.connect(ctx.destination);
     }
     if (ctx.state === "suspended") ctx.resume();
@@ -118,11 +124,15 @@
     stopSources(); stems = []; clip = c; custom = null;
     const i = CLIPS.indexOf(c);
     for (const b of ui.picker.querySelectorAll(".kwm-pick")) b.setAttribute("aria-pressed", String(b.dataset.id === c.id));
-    ui.where.innerHTML = `<span class="kwm-now">Now playing</span> <b>${i + 1}. ${c.title}</b> · ${c.where}`;
+    ui.num.textContent = `${two(i + 1)} / ${two(CLIPS.length)}`;
+    ui.num.setAttribute("aria-label", `Clip ${i + 1} of ${CLIPS.length}`);
+    ui.title.textContent = c.title;
+    ui.where.textContent = c.where;
     ui.prev.disabled = i === 0; ui.next.disabled = i === CLIPS.length - 1;
     const harsh = c.sounds.filter((s) => s.harsh).map((s) => s.label.toLowerCase());
     ui.warn.hidden = !harsh.length;
-    ui.warn.textContent = harsh.length ? `Heads-up: this clip has a loud sound (${harsh.join(", ")}).` : "";
+    ui.warn.replaceChildren();
+    if (harsh.length) ui.warn.append(el("b", { text: "Loud" }), document.createTextNode(` This clip has a loud sound: ${harsh.join(", ")}.`));
     ui.labels.replaceChildren();
     ui.labels.classList.toggle("grid", !!c.grid);
     if (c.grid) for (const [n, x, y] of [["A", 1, 1], ["B", 51, 1], ["C", 1, 51], ["D", 51, 51]])
@@ -130,7 +140,7 @@
     ui.seek.max = c.len; ui.seek.value = 0;
     buildLanes(); buildMix(); showVersion();
     draw(0);
-    veil("Loading the clip…", "", true);
+    veil("Loading the clip…", "busy");
 
     video = el("video", { muted: "", playsinline: "", preload: "auto", poster: c.poster, "aria-label": `${c.title}: ${c.where}` });
     video.muted = true; video.src = c.video;
@@ -139,7 +149,7 @@
     try {
       const ac = audio();            // inside the tap that chose the clip: the browser lets the sound start
       const list = c.sounds.map((s) => ({ id: s.id, url: s.src, sound: s }));
-      list.unshift({ id: "own", url: c.orig, sound: null });
+      if (c.orig) list.unshift({ id: "own", url: c.orig, sound: null });   // a clip may have no sound of its own
       const bufs = await Promise.all(list.map((x) => fetch(x.url).then((r) => r.arrayBuffer()).then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no)))));
       await ready;
       if (token !== loadToken) return;
@@ -148,16 +158,20 @@
       for (const b of [ui.play, ui.restart]) b.disabled = false;
       ui.seek.disabled = false;
       if (autoplay) play();
-      else veil("Play", "Switch between the versions while it plays: only the sound changes.", false);
+      else veil("Play", "play");
     } catch (e) {
-      if (token === loadToken) veil("This clip's sound could not be loaded in this browser.", String(e && e.message || e), true);
+      if (token === loadToken) veil("This clip's sound could not be loaded in this browser.", "busy");
     }
   }
 
-  function veil(text, note, busy) {
-    ui.veil.hidden = false; ui.veil.classList.toggle("busy", !!busy);
-    ui.veilText.textContent = text; ui.veilNote.textContent = note || "";
-    if (busy) { ui.play.disabled = true; ui.restart.disabled = true; ui.seek.disabled = true; }
+  // the cover over the video: "busy" (a line of text), "play" or "again" (a plain glyph, no instructions)
+  function veil(text, mode) {
+    ui.veil.hidden = false;
+    ui.veil.classList.toggle("busy", mode === "busy");
+    ui.veil.classList.toggle("again", mode === "again");
+    ui.veilText.textContent = text;
+    ui.veil.setAttribute("aria-label", text);
+    if (mode === "busy") { ui.play.disabled = true; ui.restart.disabled = true; ui.seek.disabled = true; }
   }
 
   // ---- playing ----
@@ -177,7 +191,7 @@
     stopSources();
     root.classList.remove("playing");
     ui.play.setAttribute("aria-label", "Play");
-    if (showVeil && stems.length) veil("Play", "", false);
+    if (showVeil && stems.length) veil("Play", "play");
   }
   const playing = () => root.classList.contains("playing");
   function toggle() { playing() ? pause(true) : play(); }
@@ -199,7 +213,7 @@
     const moving = !video.paused && !video.ended;
     if (moving && t >= clip.len - 0.05) {           // the end: stop, ready to play again
       pause(); video.currentTime = 0; draw(0);
-      veil("Play again", ui.next.disabled ? "" : "Or go on to the next clip.", false);
+      veil("Play again", "again");
       return;
     }
     if (ctx && moving) {
@@ -214,19 +228,21 @@
   }
 
   // ---- drawing ----
-  const at = (x) => `calc(var(--name) + 10px + (100% - var(--name) - 10px) * ${Math.max(0, Math.min(1, x)).toFixed(4)})`;
   function stateOf(s) { return gainFor(s) >= -6 ? "keep" : "down"; }
+  const TAG_SECONDS = 4;   // how long a sound's name stays on the video after the sound begins
 
   function draw(t) {
     ui.time.textContent = `${fmt(t)} / ${fmt(clip.len)}`;
     if (!dragging) ui.seek.value = t;
     ui.seek.style.setProperty("--p", `${(100 * t / clip.len).toFixed(2)}%`);
     const ph = ui.lanes.querySelector(".kwm-playhead");
-    if (ph) ph.style.left = at(t / clip.len);
+    if (ph) ph.style.left = `${(100 * Math.max(0, Math.min(1, t / clip.len))).toFixed(3)}%`;
+    const ownRow = rows[0] && rows[0].own ? rows[0] : null;
+    if (ownRow) { const g = fmtDb(ownLevel(t)); if (ownRow.out.textContent !== g) ownRow.out.textContent = g; }
     // on the video: the sounds playing now and what this version does to them, then who says what
     const lines = [];
     for (const s of [...clip.inner, ...clip.sounds]) {
-      if (!s.spans.some(([a, b]) => t >= a && t < b)) continue;
+      if (!s.spans.some(([a, b]) => t >= a && t < Math.min(b, a + TAG_SECONDS))) continue;   // as a caption does: at its start
       const k = stateOf(s);
       lines.push(`<span class="tag ${k}">[${s.label}${k === "keep" ? "" : " · turned down"}]</span>`);
     }
@@ -237,38 +253,113 @@
   }
   function escapeHtml(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
-  function buildLanes() {
-    const L = clip.len;
-    const rows = [{ label: "Speech", spans: clip.caps.map((c) => [c.t0, c.t1]), speech: true }]
-      .concat(clip.inner.map((s) => ({ label: s.label, sound: s })), clip.sounds.map((s) => ({ label: s.label, sound: s })));
-    ui.lanes.replaceChildren();
-    for (const r of rows) {
-      const track = el("div", { class: "kwm-lane-track" });
-      for (const [a, b] of (r.sound ? r.sound.spans : r.spans)) {
-        const sp = el("i", { class: "kwm-span" + (r.speech ? " speech" : "") });
-        sp.style.left = `${(100 * a / L).toFixed(2)}%`; sp.style.width = `${Math.max(0.6, 100 * (b - a) / L).toFixed(2)}%`;
-        if (r.sound) sp.dataset.sound = r.sound.id;
-        track.append(sp);
-      }
-      ui.lanes.append(el("div", { class: "kwm-lane" }, [el("span", { class: "kwm-lane-name", text: r.label }), track]));
+  // ---- the timeline: one row per audio file (its real waveform), flat bars for the parts of the recording ----
+  const peakCache = {};
+  function peaksOf(clipId, id) {
+    const key = `${clipId}/${id}`;
+    if (!(key in peakCache)) {
+      const s = PEAKS[clipId] && PEAKS[clipId][id];
+      if (!s) peakCache[key] = null;
+      else { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); peakCache[key] = a; }
     }
-    for (const r of clip.react) {
-      const m = el("span", { class: "kwm-react", title: r.text, html: EYE });
-      m.style.left = at(r.t / L);
-      ui.lanes.append(m);
-    }
-    const ph = el("i", { class: "kwm-playhead" }); ph.style.left = at(0); ui.lanes.append(ph);
+    return peakCache[key];
   }
+
+  function buildLanes() {
+    const L = clip.len, pct = (t) => `${(100 * t / L).toFixed(3)}%`;
+    ui.lanes.replaceChildren(); rows = [];
+    const lane = (o) => {
+      const name = el("span", { class: "kwm-lane-name" }, [document.createTextNode(o.label)]);
+      if (o.note) name.append(el("small", { text: o.note }));
+      const track = el("div", { class: "kwm-lane-track" });
+      const out = el("output", { class: "kwm-lane-db", text: "0 dB" });
+      const row = el("div", { class: "kwm-lane " + o.cls }, [name, track, out]);
+      if (o.sound) row.dataset.sound = o.sound.id;
+      ui.lanes.append(row);
+      const r = { own: !!o.own, sound: o.sound || null, isInner: !!o.inner, row, track, out, canvas: null, peaks: null };
+      if (!o.inner) { r.canvas = el("canvas", { "aria-hidden": "true" }); track.append(r.canvas); r.peaks = peaksOf(clip.id, o.own ? "own" : o.sound.id); }
+      rows.push(r);
+      return r;
+    };
+    // 1. the recording itself; under it, where the captions have words, thin marks for speech
+    const own = clip.orig ? lane({ own: true, cls: "own", label: clip.ownLabel || "Recorded sound" }) : null;
+    for (const c of clip.caps) {
+      if (!own || /^\[/.test(c.text)) continue;
+      const m = el("i", { class: "kwm-say" }); m.style.left = pct(c.t0); m.style.width = `${Math.max(0.4, 100 * (c.t1 - c.t0) / L).toFixed(3)}%`;
+      own.track.append(m);
+    }
+    // 2. parts of the recording that a version acts on: no file of their own, so flat bars, not waveforms
+    for (const s of clip.inner) {
+      const r = lane({ inner: true, sound: s, cls: "inner", label: s.label, note: "in the recording" });
+      for (const [a, b] of s.spans) { const sp = el("i", { class: "kwm-span" }); sp.style.left = pct(a); sp.style.width = `${Math.max(0.6, 100 * (b - a) / L).toFixed(3)}%`; r.track.append(sp); }
+    }
+    // 3. the added sounds: each its own file, so its own waveform
+    for (const s of clip.sounds) lane({ sound: s, cls: "wave", label: s.label });
+
+    // the time axis, the moments people on screen react, and the playhead, all on the tracks' own width
+    const over = el("div", { class: "kwm-over" });
+    const axis = el("div", { class: "kwm-axis", "aria-hidden": "true" });
+    const stepS = L > 16 ? 5 : 2;
+    for (let t = 0; t <= L - 1; t += stepS) { const k = el("span", { text: fmt(t) }); k.style.left = pct(t); axis.append(k); }
+    over.append(axis);
+    for (const r of clip.react) {
+      const m = el("button", { type: "button", class: "kwm-react", title: `${fmt(r.t)}  ${r.text}`, "aria-label": `People on screen react at ${fmt(r.t)}: ${r.text}. Go there.`, html: EYE });
+      m.style.left = pct(r.t);
+      m.addEventListener("click", (e) => { e.stopPropagation(); seekTo(r.t); });
+      m.addEventListener("pointerdown", (e) => e.stopPropagation());
+      over.append(m);
+    }
+    const ph = el("i", { class: "kwm-playhead" }); ph.style.left = "0%"; over.append(ph);
+    ui.lanes.append(over);
+  }
+
+  // heights: a file's measured peak plus the gain the version gives it at that moment, on a square-root amplitude
+  // scale (a sound turned down by 24 dB is drawn a quarter as tall, so it stays visible)
+  const DB_FLOOR = -60, DB_TOP = -3;
   function paintLanes() {
-    for (const sp of ui.lanes.querySelectorAll(".kwm-span[data-sound]")) {
-      const s = [...clip.sounds, ...clip.inner].find((x) => x.id === sp.dataset.sound);
-      sp.classList.toggle("down", stateOf(s) === "down");
+    const css = getComputedStyle(root);
+    const ink = { own: css.getPropertyValue("--kwm-speech").trim() || "#f5f3ed", keep: css.getPropertyValue("--kwm-active").trim() || "#73e5c3", down: css.getPropertyValue("--kwm-reduced").trim() || "#777a79" };
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    for (const r of rows) {
+      const s = r.sound;
+      if (s) {
+        const k = stateOf(s);
+        r.row.dataset.state = k;
+        r.out.textContent = fmtDb(gainFor(s));
+        r.row.setAttribute("aria-label", `${s.label}: ${k === "keep" ? "kept" : "turned down"}, ${fmtDb(gainFor(s))}`);
+      }
+      const cv = r.canvas;
+      if (!cv) continue;
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (!w || !h) continue;
+      const W = Math.round(w * dpr), H = Math.round(h * dpr), mid = H / 2;
+      if (cv.width !== W) cv.width = W;
+      if (cv.height !== H) cv.height = H;
+      const g = cv.getContext("2d");
+      g.clearRect(0, 0, W, H);
+      const base = r.own ? ink.own : (stateOf(s) === "keep" ? ink.keep : ink.down);
+      g.globalAlpha = 0.5; g.fillStyle = base; g.fillRect(0, Math.floor(mid), W, Math.max(1, Math.round(dpr * 0.75))); g.globalAlpha = 1;
+      const p = r.peaks;
+      if (!p) continue;
+      const n = p.length, L = clip.len, fixed = r.own ? 0 : gainFor(s) + s.gainDb;
+      for (let x = 0; x < W; x++) {
+        const a = Math.floor(x * n / W), b = Math.max(a + 1, Math.floor((x + 1) * n / W));
+        let m = 0;
+        for (let k = a; k < b && k < n; k++) if (p[k] > m) m = p[k];
+        const dbfs = m / 255 * 72 - 72;
+        if (dbfs <= DB_FLOOR) continue;
+        const gain = r.own ? ownLevel((x + 0.5) / W * L) : fixed;
+        const v = Math.min(1, Math.pow(10, (dbfs + gain - DB_TOP) / 40));
+        const hh = Math.max(1.5 * dpr, v * (H - 2));
+        g.fillStyle = r.own ? (gain < -6 ? ink.down : ink.own) : base;
+        g.fillRect(x, mid - hh / 2, 1, hh);
+      }
     }
   }
 
   function reasonFor(s) {
     const g = gainFor(s);
-    if (custom && s.id in custom) return `Your own level: ${g > 0 ? "+" : ""}${g} dB.`;
+    if (custom && s.id in custom) return `Your own level: ${fmtDb(g)}.`;
     switch (version) {
       case "original": return "Left as it was mixed.";
       case "dialogue": return s.kind === "voice" ? "Voices stay." : "It isn't speech, so it is turned down with everything else.";
@@ -281,23 +372,26 @@
     for (const s of [...clip.inner, ...clip.sounds]) {
       const k = stateOf(s);
       ui.why.append(el("li", {}, [
-        el("b", {}, [document.createTextNode(s.label + " · "), el("span", { class: "st" + (k === "keep" ? "" : " down"), text: k === "keep" ? "kept" : "turned down" })]),
-        document.createTextNode(reasonFor(s)),
+        el("b", { text: s.label }),
+        el("span", { class: "st" + (k === "keep" ? "" : " down"), text: k === "keep" ? "kept" : "turned down" }),
+        el("span", { class: "r", text: reasonFor(s) }),
       ]));
     }
   }
 
   function buildMix() {
     ui.mix.replaceChildren();
-    const rows = [{ id: "own", label: "The clip's own sound", min: -20, max: 0 }]
+    const list = (clip.orig ? [{ id: "own", label: clip.ownLabel || "The clip's own sound", min: -20, max: 0 }] : [])
       .concat(clip.sounds.map((s) => ({ id: s.id, label: s.label, min: -40, max: 6 })));
-    for (const r of rows) {
+    for (const r of list) {
       const cur = r.id === "own" ? 0 : gainFor(clip.sounds.find((s) => s.id === r.id));
-      const input = el("input", { type: "range", min: r.min, max: r.max, step: 1, value: cur, "aria-label": r.label, "data-id": r.id });
-      const out = el("output", { text: `${cur} dB` });
+      const input = el("input", { type: "range", class: "kwm-range", min: r.min, max: r.max, step: 1, value: cur, "aria-label": `${r.label}, level in decibels`, "data-id": r.id });
+      const out = el("output", { text: fmtDb(cur) });
+      const fill = () => input.style.setProperty("--p", `${(100 * (Number(input.value) - r.min) / (r.max - r.min)).toFixed(1)}%`);
+      fill();
       input.addEventListener("input", () => {
         if (!custom) { custom = {}; for (const s of clip.sounds) custom[s.id] = gainFor(s); custom.own = 0; }
-        custom[r.id] = Number(input.value); out.textContent = `${input.value} dB`;
+        custom[r.id] = Number(input.value); out.textContent = fmtDb(Number(input.value)); fill();
         showVersion(true);
       });
       ui.mix.append(el("label", { class: "kwm-slider" }, [el("span", { text: r.label }), input, out]));
@@ -317,7 +411,7 @@
     applyGains(); paintLanes(); buildWhy();
     if (!fromSliders) for (const inp of ui.mix.querySelectorAll("input")) {
       const s = clip.sounds.find((x) => x.id === inp.getAttribute("data-id"));
-      if (s) { inp.value = gainFor(s); inp.nextElementSibling.textContent = `${gainFor(s)} dB`; }
+      if (s) { inp.value = gainFor(s); inp.nextElementSibling.textContent = fmtDb(gainFor(s)); inp.style.setProperty("--p", `${(100 * (gainFor(s) + 40) / 46).toFixed(1)}%`); }
     }
     if (clip) draw(now());
   }
@@ -325,9 +419,10 @@
 
   // ---- the controls, built once ----
   VERSIONS.forEach((v, k) => {
-    const b = el("button", { type: "button", role: "radio", class: "kwm-v" + (v.id === "kwm" ? " ours" : ""), "data-v": v.id }, [
-      el("span", { class: "kwm-key", text: String(k + 1), "aria-hidden": "true" }),
-      el("span", { class: "kwm-vname" }, [document.createTextNode(v.name), el("small", { text: v.sub })]),
+    const b = el("button", { type: "button", role: "radio", class: "kwm-v", "data-v": v.id }, [
+      el("i", { class: "kwm-dot", "aria-hidden": "true" }),
+      el("span", { class: "kwm-vname", text: v.name }),
+      el("kbd", { class: "kwm-key", text: String(k + 1), "aria-hidden": "true" }),
     ]);
     b.addEventListener("click", () => setVersion(v.id));
     ui.versions.append(b);
@@ -340,21 +435,23 @@
     ui.versions.querySelector(`[data-v="${version}"]`).focus();
   });
 
-  const row = el("div", { class: "kwm-row" });
-  for (const c of CLIPS) {
+  // the examples: a thumbnail, its number, its title and where it comes from
+  CLIPS.forEach((c, i) => {
     const b = el("button", { type: "button", class: "kwm-pick", "data-id": c.id, "aria-pressed": "false" }, [
-      el("img", { src: c.poster, alt: "", loading: "lazy" }),
-      el("span", {}, [document.createTextNode(`${CLIPS.indexOf(c) + 1}. ${c.title}`), el("small", { text: c.where })]),
+      el("span", { class: "kwm-thumb" }, [el("img", { src: c.poster, alt: "", loading: "lazy" })]),
+      el("span", { class: "kwm-pick-n", text: two(i + 1), "aria-hidden": "true" }),
+      el("span", { class: "kwm-pick-t", text: c.title }),
+      el("span", { class: "kwm-pick-w", text: c.where }),
     ]);
+    b.setAttribute("aria-label", `Clip ${i + 1}: ${c.title}. ${c.where}`);
     b.addEventListener("click", () => { pick(c.id); });
-    row.append(b);
-  }
-  ui.picker.append(row);
-  // a clip chosen by the visitor plays at once, and on a small screen the video comes back into view
+    ui.picker.append(b);
+  });
+  // a clip chosen by the visitor plays at once, and the console comes back into view
   function pick(id) {
     choose(id, true);
-    const r = ui.screen.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight) ui.screen.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    const r = root.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.5) root.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
   ui.play.addEventListener("click", toggle);
@@ -369,25 +466,59 @@
   ui.seek.addEventListener("change", () => { dragging = false; });
   window.addEventListener("pointerup", () => { dragging = false; });
 
+  // volume and mute
+  function showVolume() {
+    if (master) master.gain.setTargetAtTime(outLevel(), ctx.currentTime, 0.03);
+    const off = muted || volume === 0;
+    root.classList.toggle("muted", off);
+    ui.mute.setAttribute("aria-pressed", String(off));
+    ui.mute.setAttribute("aria-label", off ? "Sound on" : "Mute");
+    ui.vol.style.setProperty("--p", `${off ? 0 : Math.round(volume * 100)}%`);
+  }
   ui.vol.value = Math.round(volume * 100);
-  ui.vol.addEventListener("input", () => {
-    volume = Number(ui.vol.value) / 100;
-    if (master) master.gain.setTargetAtTime(volume * volume, ctx.currentTime, 0.03);
-    root.classList.toggle("muted", volume === 0);
+  ui.vol.addEventListener("input", () => { volume = Number(ui.vol.value) / 100; muted = false; showVolume(); });
+  ui.mute.addEventListener("click", () => {
+    if (!muted && volume === 0) { volume = 0.7; ui.vol.value = 70; } else muted = !muted;
+    showVolume();
+  });
+  showVolume();
+
+  // captions on the video, on or off
+  ui.cc.addEventListener("click", () => {
+    const off = root.classList.toggle("nocc");
+    ui.cc.setAttribute("aria-pressed", String(!off));
+    ui.cc.setAttribute("aria-label", off ? "Show captions" : "Hide captions");
   });
 
-  // seeking on the lanes
+  // full screen: the video with its captions; the sound keeps playing
+  const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (!(ui.screen.requestFullscreen || ui.screen.webkitRequestFullscreen)) ui.full.hidden = true;
+  ui.full.addEventListener("click", () => {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const p = (ui.screen.requestFullscreen || ui.screen.webkitRequestFullscreen).call(ui.screen); if (p && p.catch) p.catch(() => {}); }
+  });
+  for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, () => {
+    const on = !!fsOn();
+    root.classList.toggle("full", on);
+    ui.full.setAttribute("aria-label", on ? "Leave full screen" : "Full screen");
+  });
+  ui.screen.addEventListener("dblclick", () => { if (fsOn()) ui.full.click(); });
+
+  // seeking on the timeline
   function laneSeek(e) {
-    const r = ui.lanes.querySelector(".kwm-lane-track").getBoundingClientRect();
+    const r = ui.lanes.querySelector(".kwm-over").getBoundingClientRect();
     seekTo((e.clientX - r.left) / r.width * clip.len);
   }
-  ui.lanes.addEventListener("pointerdown", (e) => { if (!clip || !video) return; laneSeek(e); ui.lanes.setPointerCapture(e.pointerId); });
+  ui.lanes.addEventListener("pointerdown", (e) => { if (!clip || !video) return; laneSeek(e); try { ui.lanes.setPointerCapture(e.pointerId); } catch (err) { /* no such pointer: a click is enough */ } });
   ui.lanes.addEventListener("pointermove", (e) => { if (ui.lanes.hasPointerCapture(e.pointerId)) laneSeek(e); });
   ui.lanes.addEventListener("keydown", (e) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!d || !clip || !video) return;
+    if (!d || !clip || !video || e.target !== ui.lanes) return;
     e.preventDefault(); seekTo(now() + d);
   });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (clip) paintLanes(); }).observe(ui.lanes);
+  else window.addEventListener("resize", () => { if (clip) paintLanes(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (clip) paintLanes(); });
 
   // keys: 1 to 4 switch versions, Space plays or pauses (when no button or slider has the focus)
   root.addEventListener("keydown", (e) => {

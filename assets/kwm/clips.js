@@ -216,59 +216,88 @@ window.KWM_CLIPS = [
  },
  {
   "id": "c3",
-  "title": "A packed club",
-  "where": "Amnesia, Ibiza, filmed by Hakken",
-  "len": 22.0,
+  "title": "A tigress in the forest",
+  "where": "A walk with the Tigress, filmed by Ismail Shariff",
+  "len": 17.5,
   "video": "/assets/kwm/c3.mp4",
   "poster": "/assets/kwm/c3.jpg",
-  "orig": "/assets/kwm/c3_orig.mp3",
+  "orig": null,
   "sounds": [
    {
-    "id": "glasses",
-    "label": "Glasses clinking at the bar",
-    "role": "reduce",
-    "kind": "glass",
+    "id": "birds",
+    "label": "Forest birds",
+    "role": "keep",
+    "kind": "birds",
     "spans": [
      [
-      4.0,
-      5.6
-     ],
-     [
-      12.2,
-      13.8
-     ],
-     [
-      18.6,
-      20.2
+      0.0,
+      17.5
      ]
     ],
-    "why": "Toasts at the bar behind the camera. Nobody on the floor turns to them, and the sharp clinks only cut across the music.",
-    "src": "/assets/kwm/c3_glasses.mp3",
+    "why": "The forest she walks through. Without it the scene is a silent picture, and the birds are how a forest tells you what is moving in it.",
+    "src": "/assets/kwm/c3_birds.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "peacock",
+    "label": "A peacock calling",
+    "role": "keep",
+    "kind": "animal",
+    "spans": [
+     [
+      2.5,
+      5.3
+     ],
+     [
+      11.5,
+      12.8
+     ]
+    ],
+    "why": "In India's forests peafowl cry out when a big cat is on the move. The call is the forest's own warning that she is there.",
+    "src": "/assets/kwm/c3_peacock.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "engine",
+    "label": "The safari vehicle's engine",
+    "role": "reduce",
+    "kind": "machine",
+    "spans": [
+     [
+      0.0,
+      17.5
+     ]
+    ],
+    "why": "The vehicle the camera sits in, idling. It tells you nothing about the tigress and lies over every other sound.",
+    "src": "/assets/kwm/c3_engine.mp3",
+    "gainDb": 0.0,
+    "harsh": false
+   },
+   {
+    "id": "shutter",
+    "label": "Camera shutters",
+    "role": "reduce",
+    "kind": "camera",
+    "spans": [
+     [
+      6.0,
+      7.9
+     ],
+     [
+      13.0,
+      15.4
+     ]
+    ],
+    "why": "Photographers in the next seat. The clicking tells you nothing about her and pulls attention away from the forest.",
+    "src": "/assets/kwm/c3_shutter.mp3",
     "gainDb": 0.0,
     "harsh": false
    }
   ],
-  "inner": [
-   {
-    "id": "music",
-    "label": "The music and the crowd",
-    "role": "keep",
-    "kind": "music",
-    "spans": [
-     [
-      0.0,
-      22.0
-     ]
-    ],
-    "why": "The DJ's set is what everyone came for: when the beat drops out, the whole floor throws its hands up and cheers. A filter that turns music down would take the night away."
-   }
-  ],
-  "react": [
-   {
-    "t": 11.0,
-    "text": "The crowd throws its hands up"
-   }
-  ],
+  "inner": [],
+  "react": [],
   "caps": []
  },
  {
@@ -327,6 +356,7 @@ window.KWM_CLIPS = [
   "video": "/assets/kwm/c5.mp4",
   "poster": "/assets/kwm/c5.jpg",
   "orig": "/assets/kwm/c5_orig.mp3",
+  "ownLabel": "Dialogue, separated",
   "sounds": [
    {
     "id": "door",

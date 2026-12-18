@@ -1,111 +1,129 @@
 ---
-layout: site
+layout: kwm
 title: "Keep What Matters"
 collection: portfolio
 description: "Which sounds in a video carry its meaning? Turning down the sounds that get in the way, and keeping the ones that matter, for hard-of-hearing and autistic viewers."
 ---
-<link rel="stylesheet" href="/assets/kwm/kwm.css">
-<div class="page-head">
-  <h1>Keep What Matters</h1>
-  <p class="subtitle">Which sounds in a video carry its meaning? Turn down the ones that get in the way, and keep the ones that matter.</p>
-  <p class="pills"><span class="pill quiet">Research proposal, samples made by hand</span></p>
+<div class="kp-head">
+  <h1 class="kp-title">Keep What <em>Matters</em></h1>
+  <p class="kp-sub">Learning Which Sounds Carry Meaning for Personalised, Accessible Media</p>
 </div>
 
-<section class="kwm-teaser">
-  <figure>
-    <div class="kwm" id="kwm">
-      <div class="kwm-bar">
-        <span class="kwm-name">
-          <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M4 13v6M10 8v16" fill="none" stroke="#3fd0b4" stroke-width="3.4" stroke-linecap="round"/><path d="M16 14v4M22 15v2M28 15.5v1" fill="none" stroke="#6b7486" stroke-width="3.4" stroke-linecap="round"/></svg>
-          <span>Keep What Matters</span>
-        </span>
-        <ol class="kwm-steps" aria-label="How to use it">
-          <li><b>1</b>Choose a clip</li>
-          <li><b>2</b>Press play</li>
-          <li><b>3</b>Switch versions and listen</li>
-        </ol>
-      </div>
-
-      <div class="kwm-main">
-        <div class="kwm-left">
-          <div class="kwm-screen" tabindex="0" aria-label="The clip. Click or press Space to play or pause.">
-            <div class="kwm-media"></div>
-            <div class="kwm-labels" aria-hidden="true"></div>
-            <p class="kwm-cap" aria-hidden="true"></p>
-            <button type="button" class="kwm-veil busy"><span>Loading the clip…</span><small></small></button>
-          </div>
-          <div class="kwm-controls">
-            <button type="button" class="sbtn big" data-act="toggle" aria-label="Play" disabled>
-              <svg class="i-pause" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-              <svg class="i-play" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M5 2.8v10.4L13 8z" fill="currentColor"/></svg>
-            </button>
-            <button type="button" class="sbtn" data-act="restart" aria-label="Back to the start" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <input type="range" class="kwm-seek" min="0" max="22" step="0.05" value="0" aria-label="Position in the clip" disabled>
-            <span class="kwm-time-now">0:00 / 0:00</span>
-            <label class="kwm-vol" title="Volume">
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8H3z" fill="currentColor"/><path class="w" d="M13 7.2a4 4 0 0 1 0 5.6M15.3 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              <input type="range" min="0" max="100" step="1" aria-label="Volume">
-            </label>
-          </div>
-          <div class="kwm-nowrow">
-            <p class="kwm-where"></p>
-            <span class="kwm-nav">
-              <button type="button" class="kwm-step" data-act="prev">&lsaquo; Previous</button>
-              <button type="button" class="kwm-step" data-act="next">Next clip &rsaquo;</button>
-            </span>
-          </div>
-          <p class="kwm-warn" hidden></p>
-          <p class="kwm-keys">Keyboard: <kbd>Space</kbd> plays or pauses, <kbd>1</kbd> to <kbd>4</kbd> switch versions.</p>
+<figure class="kp-fig">
+  <div class="kwm" id="kwm">
+    <div class="kwm-top">
+      <div class="kwm-stage">
+        <div class="kwm-screen" tabindex="0" aria-label="The clip. Click or press Space to play or pause.">
+          <div class="kwm-media"></div>
+          <div class="kwm-labels" aria-hidden="true"></div>
+          <p class="kwm-cap" aria-hidden="true"></p>
+          <button type="button" class="kwm-veil busy" aria-label="Loading the clip">
+            <svg class="g-play" viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><path d="M14 8v32l26-16z" fill="currentColor"/></svg>
+            <svg class="g-again" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M10.5 24a13.5 13.5 0 1 0 4.2-9.8M9 7v8h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+            <span class="kwm-veil-text">Loading the clip…</span>
+          </button>
         </div>
-
-        <div class="kwm-side">
-          <h3 class="kwm-h">Listen to</h3>
-          <div class="kwm-versions" role="radiogroup" aria-label="Version of the sound"></div>
-          <p class="kwm-vdesc"></p>
-          <h3 class="kwm-h">The sounds in this clip <small>click to jump</small></h3>
-          <div class="kwm-lanes" tabindex="0" aria-label="Each sound in the clip, over time. Click to move through the clip; the left and right arrow keys move one second."></div>
-          <p class="kwm-legend"><span><i></i>kept</span><span><i class="down"></i>turned down</span><span><i class="eye">&#9673;</i>people on screen react</span></p>
-          <h3 class="kwm-h">What this version does</h3>
-          <ul class="kwm-why" aria-live="polite"></ul>
-          <details class="kwm-mix">
-            <summary>Mix it yourself</summary>
-            <div class="kwm-mix-body"></div>
-          </details>
+        <div class="kwm-controls">
+          <button type="button" class="kwm-btn" data-act="toggle" aria-label="Play" disabled>
+            <svg class="i-pause" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4v16M17 4v16" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3.5v17L21 12z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="kwm-btn" data-act="restart" aria-label="Back to the start" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M4.5 4v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </button>
+          <span class="kwm-time-now">0:00 / 0:00</span>
+          <input type="range" class="kwm-range kwm-seek" min="0" max="22" step="0.05" value="0" aria-label="Position in the clip" disabled>
+          <button type="button" class="kwm-btn" data-act="mute" aria-label="Mute" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 9.5v5h3.6l4.9 4v-13l-4.9 4z" fill="currentColor"/><path class="on" d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.2 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <input type="range" class="kwm-range kwm-vol" min="0" max="100" step="1" aria-label="Volume">
+          <button type="button" class="kwm-btn kwm-cc" data-act="cc" aria-label="Hide captions" aria-pressed="true"><span aria-hidden="true">CC</span></button>
+          <button type="button" class="kwm-btn" data-act="full" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </button>
         </div>
       </div>
 
-      <div class="kwm-picker" aria-label="Clips">
-        <p class="kwm-pick-title"><b>1</b>Choose a clip</p>
+      <div class="kwm-panel">
+        <div class="kwm-count">
+          <span class="kwm-num">01 / 10</span>
+          <span class="kwm-nav">
+            <button type="button" class="kwm-btn" data-act="prev" aria-label="Previous clip"><svg viewBox="0 0 28 16" width="28" height="16" aria-hidden="true"><path d="M27 8H2M8 2L2 8l6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button type="button" class="kwm-btn" data-act="next" aria-label="Next clip"><svg viewBox="0 0 28 16" width="28" height="16" aria-hidden="true"><path d="M1 8h25M20 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          </span>
+        </div>
+        <h2 class="kwm-title"></h2>
+        <p class="kwm-where"></p>
+        <p class="kwm-warn" hidden></p>
+        <div class="kwm-versions" role="radiogroup" aria-label="Version of the sound"></div>
+        <p class="kwm-vdesc" aria-live="polite"></p>
       </div>
     </div>
-    <figcaption>Ten short clips from meetings, films, a TV comedy, lectures and everyday places: a zoo, a club, a café and a kitchen. Every added sound was placed and mixed by hand, and a person chose what to keep: the samples show what the proposed model should learn to do, not what a model has done.</figcaption>
-  </figure>
+
+    <div class="kwm-timeline">
+      <div class="kwm-lanes" tabindex="0" aria-label="Each sound in the clip, over time. Click to move through the clip; the left and right arrow keys move one second."></div>
+      <p class="kwm-legend"><span><i class="k"></i>kept</span><span><i class="d"></i>turned down</span><span><i class="s"></i>speech, from the captions</span><span><i class="e">&#9673;</i>people on screen react</span></p>
+    </div>
+
+    <div class="kwm-more">
+      <details class="kwm-fold" open>
+        <summary>What this version does to each sound</summary>
+        <ul class="kwm-why" aria-live="polite"></ul>
+      </details>
+      <details class="kwm-fold kwm-mix">
+        <summary>Mix it yourself</summary>
+        <div class="kwm-mix-body"></div>
+      </details>
+      <p class="kwm-keys"><kbd>Space</kbd> play or pause <kbd>1</kbd>–<kbd class="to">4</kbd> versions <kbd>←</kbd> <kbd>→</kbd> move on the timeline</p>
+    </div>
+  </div>
+  <figcaption class="kp-cap">
+    <p class="kp-cap-head"><i>Fig. 01</i><span aria-hidden="true">/</span>Manually mixed audio examples</p>
+    <p>Ten short clips from meetings, films, a TV comedy, lectures and everyday places: a zoo, a forest, a café and a kitchen. Every added sound was placed and mixed by hand, and a person chose what to keep: the samples show what the proposed model should learn to do, not what a model has done.</p>
+    <p>Each waveform is measured from that sound's own audio file and drawn at the level the chosen version gives it, on a square-root scale so that quiet sounds stay visible. Flat bars mark sounds that are part of the recording and have no file of their own.</p>
+  </figcaption>
+</figure>
+
+<section class="kp-sec kp-gallery" aria-labelledby="kp-examples">
+  <h2 id="kp-examples">Explore the examples</h2>
+  <div class="kwm-picker"></div>
 </section>
 
-<div class="cols">
-  <div class="panel">
-    <h2>The problem</h2>
-    <p>Background sound can bury speech for hard-of-hearing viewers and can be distressing for many autistic viewers. Captions describe sounds, but they cannot make a scene quieter.</p>
-    <p>Today's tools act on whole categories: they boost dialogue, or mute every siren. So they also remove the sounds a story depends on, such as the siren that warns of danger or the typing a lecturer is demonstrating.</p>
+<section class="kp-sec kp-research" id="research" aria-labelledby="kp-research-h">
+  <p class="kp-kicker" id="kp-research-h">The research proposal, in short</p>
+  <div class="kp-cols">
+    <article>
+      <h2>The problem</h2>
+      <p>Background sound can bury speech for hard-of-hearing viewers and can be distressing for many autistic viewers. Captions describe sounds, but they cannot make a scene quieter.</p>
+      <p>Today's tools act on whole categories: they boost dialogue, or mute every siren. So they also remove the sounds a story depends on, such as the siren that warns of danger or the typing a lecturer is demonstrating.</p>
+    </article>
+    <article>
+      <h2>The idea</h2>
+      <p>Sounds add together instead of hiding one another, so a mixture can be built with every source known. Removing one source and checking whether the scene still makes sense gives a label: does this sound matter here?</p>
+      <p>A model trained on such labels, using what each sound is, who makes it and where the people on screen look, could keep what matters and turn the rest down, with every change shown to the viewer and reversible.</p>
+    </article>
   </div>
-  <div class="panel">
-    <h2>The idea</h2>
-    <p>Sounds add together instead of hiding one another, so a mixture can be built with every source known. Removing one source and checking whether the scene still makes sense gives a label: does this sound matter here?</p>
-    <p>A model trained on such labels, using what each sound is, who makes it and where the people on screen look, could keep what matters and turn the rest down, with every change shown to the viewer and reversible.</p>
+  <article class="kp-read">
+    <h2>How to read the samples</h2>
+    <dl>
+      <div><dt>Four versions</dt><dd>Original, Dialogue boost and Category filter show what today's approaches do; Keep What Matters shows the aim.</dd></div>
+      <div><dt>The same sound, two meanings</dt><dd>Typing is turned down in clip 1, where nobody notices it, and kept in clip 8, where it is the demonstration. Laughter is kept in clip 1, where the people in the room laugh together, and turned down in clip 5, where it comes from a studio audience the characters never hear. Music is kept in clips 2 and 10, where it is the point of the scene, yet a filter that mutes music would silence both. A category filter treats each case the same way.</dd></div>
+      <div><dt>You stay in control</dt><dd>Every change is shown in the timeline and can be undone: "Mix it yourself" sets any level by hand.</dd></div>
+    </dl>
+  </article>
+  <p class="kp-lead">It builds on <a href="/portfolio/earwitness/">EarWitness</a> (who made which sound) and <a href="/portfolio/gaze/">W<sup>3</sup>Gaze VQA</a> (who looks at what): a sound that people on screen turn to is often a sound that matters.</p>
+</section>
+
+<section class="kp-sec kp-credits" aria-labelledby="kp-credits-h">
+  <h2 id="kp-credits-h">Sources and licences</h2>
+  <div class="kp-credit-text">
+    <p>Clip 1: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a>, meeting IS1007d, CC BY 4.0. Clip 2: <a href="https://commons.wikimedia.org/wiki/File:Disney%27s_Animal_Kingdom40.ogv">"Disney's Animal Kingdom40"</a> by Matanya, CC BY 3.0 (the parrot sings "(How Much Is) That Doggie in the Window?" by Bob Merrill). Clip 3: <a href="https://commons.wikimedia.org/wiki/File:A_walk_with_the_Tigress.webm">"A walk with the Tigress"</a> by Ismail Shariff, CC BY 3.0; the film's music is left out, and every sound in the clip was added by hand from other recordings. Clip 4: <a href="https://mango.blender.org/">Tears of Steel</a>, (CC) Blender Foundation | mango.blender.org, CC BY 3.0. Clip 5: <i>Friends</i>, season 5 episode 16, "The One with the Cop", Warner Bros. Television: a short excerpt shown for research illustration only; we separated the studio laughter from the lines by signal processing, so it can be turned down. Clip 7: <a href="https://commons.wikimedia.org/wiki/File:Opening_koffiehuis_De_Branderij.webm">"Opening koffiehuis De Branderij"</a> by AAVISIE, CC BY 3.0. Clip 9: <a href="https://commons.wikimedia.org/wiki/File:260121-TOK-PACSPOT-DFAC_COOKING_CONTEST-_CEPPI-NO_GRAPHICS_(995863).webm">"DFAC cooking contest"</a>, U.S. Navy AFN Tokyo video by Seaman Nicholas Ceppi, public domain. Clips 2, 7 and 9 were cut to 22 seconds and given added sounds. Clips 6 and 8: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">18.06</a> (Gilbert Strang) and <a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">6.0001</a> (Ana Bell), CC BY-NC-SA 4.0; clip 10: <a href="https://oyc.yale.edu/music/musi-112/lecture-2">Open Yale Courses, MUSI 112</a> (Craig Wright, with Jacob Adams on viola), CC BY-NC-SA 3.0. Each lecture clip is a 22-second cut with sounds added, shared under the same licence as its course; the captions come from the courses' transcripts. Clips without a transcript have short descriptions in brackets instead of words.</p>
+    <p>Added sounds from Wikimedia Commons: "Laptop keyboard" (russiandoll, public domain), "Typing – Model M 1986" (Raymangold22, CC0), "Heavy breathing 3" (ezwa, public domain), "Slam closet door", "Drag chair 5" and "Drag chair far" (Gravity Sound, CC BY 4.0), "Dull thud" (gregoryweir, public domain), "Knocking on wood or door" (stephan, public domain), "Coffee grinder" (smijen, public domain), "Espresso machine" (hugh, public domain), "Cafe ambiance" (Marble Toast, CC0), "Frying fries going in and out of oil" (ezwa, public domain), "Jungle Babbler (Turdoides striata) from Ezhimala" (Manoj Karingamadathil, CC BY-SA 4.0; our cut of it is shared under the same licence), "Pavo cristatus (call)" (Ke4roh, public domain), "Land Rover Defender - engine and exhaust sound" (Land Rover Defender Tunisie, CC BY 3.0), "Auslösegeräusch SLR Serienaufnahme bis Puffer voll" (Smial, CC0). From the Internet Archive: <a href="https://archive.org/details/toddler-crying-d.-d.-teoli-jr">"Toddler Crying"</a> (D. D. Teoli Jr, Public Domain Mark).</p>
+    <p>The siren, the extractor hood and the timer are synthesised; the footsteps and the pencil taps are built from the thud and knock recordings; the students' chatter is built from AMI voices. Typefaces: Newsreader, Manrope and IBM Plex Mono, each under the SIL Open Font License.</p>
+    <p>No data about visitors is collected.</p>
   </div>
-</div>
+</section>
 
-<div class="panel narrow" style="margin-top:22px">
-  <h2>How to read the samples</h2>
-  <ul class="points">
-    <li><b>Four versions</b><span>Original, Dialogue boost and Category filter show what today's approaches do; Keep What Matters shows the aim.</span></li>
-    <li><b>The same sound, two meanings</b><span>Typing is turned down in clip 1, where nobody notices it, and kept in clip 8, where it is the demonstration. Laughter is kept in clip 1, where the people in the room laugh together, and turned down in clip 5, where it comes from a studio audience the characters never hear. Music is kept in clips 2, 3 and 10, where it is the point of the scene, yet a filter that mutes music would silence all three. A category filter treats each case the same way.</span></li>
-    <li><b>You stay in control</b><span>Every change is shown in the lanes and can be undone: "Set each sound yourself" sets any level by hand.</span></li>
-  </ul>
-</div>
-
-<p class="lead">It builds on <a href="/portfolio/earwitness/">EarWitness</a> (who made which sound) and <a href="/portfolio/gaze/">W<sup>3</sup>Gaze VQA</a> (who looks at what): a sound that people on screen turn to is often a sound that matters.</p>
-<p class="credit">Clip 1: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a>, meeting IS1007d, CC BY 4.0. Clip 2: <a href="https://commons.wikimedia.org/wiki/File:Disney%27s_Animal_Kingdom40.ogv">"Disney's Animal Kingdom40"</a> by Matanya, CC BY 3.0 (the parrot sings "(How Much Is) That Doggie in the Window?" by Bob Merrill). Clip 3: <a href="https://commons.wikimedia.org/wiki/File:Kevin_%26_Perry_Go_Large_trance_party,_Amnesia_Ibiza,_2023_-_video_2.webm">"Kevin &amp; Perry Go Large trance party, Amnesia Ibiza, 2023 - video 2"</a> by Hakken, CC BY-SA 4.0; cut, cropped to 4:3 and given added sounds, this clip is shared under CC BY-SA 4.0 too. Clip 4: <a href="https://mango.blender.org/">Tears of Steel</a>, (CC) Blender Foundation | mango.blender.org, CC BY 3.0. Clip 5: <i>Friends</i>, season 5 episode 16, "The One with the Cop", Warner Bros. Television: a short excerpt shown for research illustration only; we separated the studio laughter from the lines by signal processing, so it can be turned down. Clip 7: <a href="https://commons.wikimedia.org/wiki/File:Opening_koffiehuis_De_Branderij.webm">"Opening koffiehuis De Branderij"</a> by AAVISIE, CC BY 3.0. Clip 9: <a href="https://commons.wikimedia.org/wiki/File:260121-TOK-PACSPOT-DFAC_COOKING_CONTEST-_CEPPI-NO_GRAPHICS_(995863).webm">"DFAC cooking contest"</a>, U.S. Navy AFN Tokyo video by Seaman Nicholas Ceppi, public domain. Clips 2, 7 and 9 were cut to 22 seconds and given added sounds. Clips 6 and 8: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">18.06</a> (Gilbert Strang) and <a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">6.0001</a> (Ana Bell), CC BY-NC-SA 4.0; clip 10: <a href="https://oyc.yale.edu/music/musi-112/lecture-2">Open Yale Courses, MUSI 112</a> (Craig Wright, with Jacob Adams on viola), CC BY-NC-SA 3.0. Each lecture clip is a 22-second cut with sounds added, shared under the same licence as its course; the captions come from the courses' transcripts. Clips without a transcript have short descriptions in brackets instead of words. Added sounds from Wikimedia Commons: "Laptop keyboard" (russiandoll, public domain), "Typing – Model M 1986" (Raymangold22, CC0), "Heavy breathing 3" (ezwa, public domain), "Slam closet door", "Drag chair 5" and "Drag chair far" (Gravity Sound, CC BY 4.0), "Dull thud" (gregoryweir, public domain), "Knocking on wood or door" (stephan, public domain), "Coffee grinder" (smijen, public domain), "Espresso machine" (hugh, public domain), "Cafe ambiance" (Marble Toast, CC0), "Frying fries going in and out of oil" (ezwa, public domain). From the Internet Archive: <a href="https://archive.org/details/toddler-crying-d.-d.-teoli-jr">"Toddler Crying"</a> (D. D. Teoli Jr, Public Domain Mark). The glasses, the siren, the extractor hood and the timer are synthesised; the footsteps and the pencil taps are built from the thud and knock recordings; the students' chatter is built from AMI voices. No data about visitors is collected.</p>
-
-<script src="/assets/kwm/clips.js"></script>
-<script src="/assets/kwm/kwm.js"></script>
+<script src="/assets/kwm/clips.js?v=5"></script>
+<script src="/assets/kwm/peaks.js?v=5"></script>
+<script src="/assets/kwm/kwm.js?v=5"></script>
