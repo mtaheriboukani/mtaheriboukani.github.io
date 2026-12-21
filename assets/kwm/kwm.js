@@ -69,6 +69,7 @@
   // ---- sound ----
   const outLevel = () => (muted ? 0 : volume * volume);
   function audio() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* unsupported */ }
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       ctx = new AC();
@@ -76,7 +77,7 @@
       master.gain.value = outLevel();
       master.connect(ctx.destination);
     }
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
     return ctx;
   }
 
@@ -159,12 +160,19 @@
     video = el("video", { muted: "", playsinline: "", preload: "auto", poster: c.poster, "aria-label": `${c.title}: ${c.where}` });
     video.muted = true; video.src = c.video;
     ui.media.replaceChildren(video);
-    const ready = new Promise((res) => { if (video.readyState >= 2) res(); else video.addEventListener("loadeddata", res, { once: true }); });
+    const ready = new Promise((res, rej) => {
+      if (video.readyState >= 2) res();
+      else {
+        video.addEventListener("loadeddata", res, { once: true });
+        video.addEventListener("error", () => rej(new Error("video load failed")), { once: true });
+      }
+    });
+    video.addEventListener("ended", () => { if (token === loadToken && playing()) finishClip(); });
     try {
       const ac = audio();            // inside the tap that chose the clip: the browser lets the sound start
       const list = c.sounds.map((s) => ({ id: s.id, url: s.src, sound: s }));
       if (c.orig) list.unshift({ id: "own", url: c.orig, sound: null });   // a clip may have no sound of its own
-      const bufs = await Promise.all(list.map((x) => fetch(x.url).then((r) => r.arrayBuffer()).then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no)))));
+      const bufs = await Promise.all(list.map((x) => fetch(x.url).then((r) => { if (!r.ok) throw new Error("audio fetch failed"); return r.arrayBuffer(); }).then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no)))));
       await ready;
       if (token !== loadToken) return;
       stems = list.map((x, k) => { const g = ac.createGain(); g.connect(master); return { id: x.id, sound: x.sound, buffer: bufs[k], gain: g, src: null, level: 0 }; });
@@ -175,27 +183,36 @@
       veil("Play", "play");
       if (opts.focus) ui.play.focus({ preventScroll: true });
     } catch (e) {
-      if (token === loadToken) veil("This clip's sound could not be loaded in this browser.", "busy");
+      if (token === loadToken) veil("This clip could not be loaded. Click to try again.", "retry");
     }
   }
 
-  // the cover over the video: "busy" (a line of text), "play" or "again" (a plain glyph, no instructions)
+  // the cover over the video: "busy" (a line of text), "retry" (clickable error), "play" or "again" (a plain glyph)
   function veil(text, mode) {
     ui.veil.hidden = false;
-    ui.veil.classList.toggle("busy", mode === "busy");
+    const isText = mode === "busy" || mode === "retry";
+    ui.veil.classList.toggle("busy", isText);
     ui.veil.classList.toggle("again", mode === "again");
+    ui.veil.dataset.retry = mode === "retry" ? "1" : "";
+    ui.veil.style.cursor = mode === "retry" ? "pointer" : "";
     ui.veilText.textContent = text;
     ui.veil.setAttribute("aria-label", text);
-    if (mode === "busy") { ui.play.disabled = true; ui.restart.disabled = true; ui.seek.disabled = true; }
+    if (isText) { ui.play.disabled = true; ui.restart.disabled = true; ui.seek.disabled = true; }
   }
 
   // ---- playing ----
+  function finishClip() {
+    pause();
+    if (video) video.currentTime = 0;
+    draw(0);
+    veil("Play again", "again");
+  }
   function play() {
     if (!clip || !stems.length || !video) return;
     audio();
     if (video.currentTime >= clip.len - 0.05) video.currentTime = 0;
     const p = video.play();
-    if (p && p.catch) p.catch(() => {});
+    if (p && p.catch) p.catch(() => { if (playing()) pause(true); });
     ui.veil.hidden = true; ui.veil.classList.remove("busy");
     root.classList.add("playing");
     ui.play.setAttribute("aria-label", "Pause");
@@ -226,9 +243,8 @@
     if (!clip || !video) return;
     const t = now();
     const moving = !video.paused && !video.ended;
-    if (moving && t >= clip.len - 0.05) {           // the end: stop, ready to play again
-      pause(); video.currentTime = 0; draw(0);
-      veil("Play again", "again");
+    if (video.ended || (moving && t >= clip.len - 0.05)) {   // the end: stop, ready to play again
+      finishClip();
       return;
     }
     if (ctx && moving) {
@@ -378,7 +394,7 @@
     if (custom && s.id in custom) return `Your own level: ${fmtDb(g)}.`;
     switch (version) {
       case "original": return "At its original mixed level.";
-      case "dialogue": return s.kind === "voice" ? "Voices stay." : "It isn't speech, so it is turned down with everything else.";
+      case "dialogue": return s.kind === "voice" ? "Main speakers' voices stay." : s.kind === "voices" ? "Background chatter is turned down to favour the main speakers." : "It isn't foreground speech, so it is turned down with everything else.";
       case "category": return FILTERED[s.kind] ? `"${KIND_NAME[s.kind]}" is on the list, so it is nearly muted here, even when it matters.` : "Not on the list, so it stays.";
       default: return s.why;
     }
@@ -492,7 +508,10 @@
 
   ui.play.addEventListener("click", toggle);
   ui.restart.addEventListener("click", () => seekTo(0));
-  ui.veil.addEventListener("click", () => { if (!ui.veil.classList.contains("busy")) { play(); ui.screen.focus({ preventScroll: true }); } });
+  ui.veil.addEventListener("click", () => {
+    if (ui.veil.dataset.retry === "1" && clip) { choose(clip.id); return; }
+    if (!ui.veil.classList.contains("busy")) { play(); ui.screen.focus({ preventScroll: true }); }
+  });
   ui.media.addEventListener("click", () => { if (playing()) pause(true); });
   ui.prev.addEventListener("click", () => { const i = CLIPS.indexOf(clip); if (i > 0) choose(CLIPS[i - 1].id); });
   ui.next.addEventListener("click", () => { const i = CLIPS.indexOf(clip); if (i < CLIPS.length - 1) choose(CLIPS[i + 1].id); });
@@ -591,24 +610,28 @@
     btn.addEventListener("click", () => {
       const addr = btn.getAttribute("data-copy-email");
       if (!addr) return;
-      const done = () => {
+      const show = (msg, ok) => {
         clearTimeout(timer);
-        btn.textContent = "Copied";
-        btn.setAttribute("data-copied", "");
-        btn.setAttribute("aria-label", "Email address copied");
+        btn.textContent = msg;
+        if (ok) btn.setAttribute("data-copied", "");
+        else btn.removeAttribute("data-copied");
+        btn.setAttribute("aria-label", ok ? "Email address copied" : "Could not copy email address");
         timer = setTimeout(() => {
           btn.textContent = "Copy";
           btn.removeAttribute("data-copied");
           btn.setAttribute("aria-label", "Copy email address");
         }, 2000);
       };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(done).catch(() => {});
-      else {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(addr).then(() => show("Copied", true)).catch(() => show("Copy failed", false));
+      } else {
         const ta = document.createElement("textarea");
         ta.value = addr; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); } catch (e) { /* ignored */ }
-        ta.remove(); done();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        ta.remove();
+        show(ok ? "Copied" : "Copy failed", ok);
       }
     });
   }

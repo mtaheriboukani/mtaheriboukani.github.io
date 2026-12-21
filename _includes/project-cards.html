@@ -1,14 +1,17 @@
 <div class="cards">
-  <a class="card" href="{{ '/portfolio/gaze/' | relative_url }}">
-    <span class="card-media crop-ring">
-      <video data-autoplay muted loop playsinline preload="none" poster="{{ '/assets/w3gaze/preview.jpg' | relative_url }}" src="{{ '/assets/w3gaze/preview.mp4' | relative_url }}" aria-label="A ring of video clips turns; the clip at the front plays with each person's gaze drawn on it."></video>
-    </span>
-    <span class="card-body">
-      <span class="tag">Vision · arXiv 2026</span>
-      <strong class="card-title">W<sup>3</sup>Gaze VQA</strong>
-      <span class="card-text">Do vision-language models know who looks at what, and when? I built the benchmark's gaze-tracking agent.</span>
-    </span>
-  </a>
+  <div class="card-wrap">
+    <a class="card" href="{{ '/portfolio/gaze/' | relative_url }}">
+      <span class="card-media crop-ring">
+        <video data-autoplay muted loop playsinline preload="none" poster="{{ '/assets/w3gaze/preview.jpg' | relative_url }}" src="{{ '/assets/w3gaze/preview.mp4' | relative_url }}" aria-label="A ring of video clips turns; the clip at the front plays with each person's gaze drawn on it."></video>
+      </span>
+      <span class="card-body">
+        <span class="tag">Vision · arXiv 2026</span>
+        <strong class="card-title">W<sup>3</sup>Gaze VQA</strong>
+        <span class="card-text">Do vision-language models know who looks at what, and when? I built the benchmark's gaze-tracking agent.</span>
+      </span>
+    </a>
+    <button type="button" class="media-toggle" data-video-toggle aria-label="Pause W³Gaze VQA preview video" aria-pressed="false">Pause</button>
+  </div>
   <a class="card" href="{{ '/portfolio/earwitness/' | relative_url }}">
     <span class="card-media">
       <img src="{{ '/assets/earwitness/card.svg' | relative_url }}" alt="Four speakers on four lanes; two laughs are marked in gold, one from Speaker B and one from Speaker D." loading="lazy">

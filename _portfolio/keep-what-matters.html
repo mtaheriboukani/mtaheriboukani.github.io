@@ -82,7 +82,7 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
     <p>Each waveform represents an individual sound. Switching between versions shows how its level changes. Select "Mix it yourself" to explore your own listening preferences. Sounds that are part of the original recording have no file of their own and are shown as flat bars. Every change can be undone.</p>
     <details class="kp-fold kp-how">
       <summary>How the waveforms are calculated</summary>
-      <p>Every added sound is its own audio file. Its peak level is measured in 1,000 short windows across the clip (in dBFS, from &minus;72 to 0) when the page is built. The page adds the gain the chosen version gives that sound: none in the Full mix; &minus;10 dB for everything except voices in Dialogue boost; &minus;30 dB for listed kinds (typing, phones, sirens, machines, hums, background voices and music) in Category filter; &minus;24 dB for sounds marked to reduce in Keep What Matters. The result is drawn on a square-root amplitude scale, so a sound turned down by 24 dB appears about a quarter as tall instead of disappearing.</p>
+      <p>Every added sound is its own audio file. Its peak level is measured in 1,000 short windows across the clip (in dBFS, from &minus;72 to 0) when the page is built. The page adds the gain the chosen version gives that sound: none in the Full mix; &minus;10 dB for everything except the main speakers in Dialogue boost; &minus;30 dB for listed kinds (typing, phones, sirens, machines, hums, background voices and music) in Category filter; &minus;24 dB for sounds marked to reduce in Keep What Matters. The result is drawn on a square-root amplitude scale, so a sound turned down by 24 dB appears about a quarter as tall instead of disappearing.</p>
       <p>The clip's own recording is drawn the same way. Sounds inside it, such as a viola in a lecture or laughter in a meeting, cannot be measured on their own, so they are shown as flat bars over the times they occur.</p>
     </details>
   </figcaption>
@@ -194,4 +194,4 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
 
 <script src="/assets/kwm/clips.js?v=9"></script>
 <script src="/assets/kwm/peaks.js?v=7"></script>
-<script src="/assets/kwm/kwm.js?v=9"></script>
+<script src="/assets/kwm/kwm.js?v=10"></script>

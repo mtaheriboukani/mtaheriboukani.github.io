@@ -11,7 +11,7 @@
   color-scheme: light;
   --bg: #f7f8fa; --ink: #14181f; --muted: #566070; --line: rgba(16, 24, 40, 0.13);
   --card: #ffffff; --soft: rgba(16, 24, 40, 0.04);
-  --accent: #2659c4; --btn: #2f6fde;
+  --accent: #2659c4; --btn: #2f6fde; --focus: #b45309;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -70,6 +70,16 @@ a.pill.primary:hover { filter: brightness(1.1); }
 section + section, .block { margin-top: 44px; }
 
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.card-wrap { position: relative; display: flex; }
+.card-wrap > .card { flex: 1; }
+.media-toggle {
+  position: absolute; z-index: 3; top: 10px; right: 10px; padding: 4px 11px; min-height: 30px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(5, 7, 11, 0.78); color: #eef2f8; cursor: pointer;
+  font: 600 12.5px/1 var(--font); letter-spacing: 0.02em;
+}
+.media-toggle:hover { background: rgba(5, 7, 11, 0.94); border-color: rgba(255, 255, 255, 0.45); }
+.media-toggle[hidden] { display: none; }
 .card {
   display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--ink);
   background: var(--card); border: 1px solid var(--line); border-radius: 18px;
