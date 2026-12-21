@@ -34,14 +34,14 @@
 <main id="main">
 {{ content }}
 </main>
-<footer class="foot">
+<footer class="foot" id="contact">
   <p class="foot-links">
     <a href="{{ site.author.googlescholar }}">Google Scholar</a>
     <a href="https://github.com/{{ site.author.github }}">GitHub</a>
     <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
     <a href="{{ site.author.orcid }}">ORCID</a>
   </p>
-  <p>mohammadrezataheriboukani [at] gmail [dot] com</p>
+  <p class="foot-email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> <button type="button" class="copy-email" data-copy-email="{{ site.author.email }}" aria-label="Copy email address">Copy</button></p>
   <p class="foot-small">© {{ site.time | date: '%Y' }} Mohammadreza Taheriboukani · Built with Jekyll on the <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a> template</p>
 </footer>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

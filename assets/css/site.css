@@ -146,6 +146,14 @@ figcaption { max-width: 56em; margin: 10px auto 0; text-align: center; text-wrap
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
 .foot a { color: var(--muted); }
 .foot a:hover { color: var(--ink); }
+.foot-email { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; }
+.copy-email {
+  display: inline-flex; align-items: center; padding: 3px 10px; margin-left: 4px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--soft);
+  color: var(--muted); font: 600 13px/1.3 var(--font); cursor: pointer; vertical-align: 1px;
+}
+.copy-email:hover { color: var(--ink); border-color: var(--muted); }
+.copy-email[data-copied] { color: var(--accent); border-color: var(--accent); }
 .foot-small { font-size: 14px; }
 
 @media (max-width: 899px) {

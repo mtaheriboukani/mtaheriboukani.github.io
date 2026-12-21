@@ -28,12 +28,12 @@
       <svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><path d="M3 13v6M9 10v12M15 3v26M21 7v18M27 12v8M33 10v12M39 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
       <span>Mohammadreza Taheriboukani</span>
     </a>
-    <a class="kp-prop" href="#research"><span class="kp-long">Research proposal</span><span class="kp-short" aria-hidden="true">Proposal</span> <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+    <a class="kp-prop" href="{{ '/files/Keep-What-Matters-Proposal.pdf' | relative_url }}" target="_blank" rel="noopener"><span class="kp-long">Research proposal (PDF)</span><span class="kp-short" aria-hidden="true">Proposal PDF</span> <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
   </header>
   <main id="main">
 {{ content }}
   </main>
-  <footer class="kp-foot">
+  <footer class="kp-foot" id="contact">
     <nav aria-label="The rest of the site">
       <a href="{{ '/' | relative_url }}">Home</a>
       <a href="{{ '/#projects' | relative_url }}">Projects</a>
@@ -44,7 +44,7 @@
       <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
       <a href="{{ site.author.orcid }}">ORCID</a>
     </nav>
-    <p>mohammadrezataheriboukani [at] gmail [dot] com</p>
+    <p class="kp-email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> <button type="button" class="kp-copy" data-copy-email="{{ site.author.email }}" aria-label="Copy email address">Copy</button></p>
     <p>© {{ site.time | date: '%Y' }} Mohammadreza Taheriboukani</p>
   </footer>
 </div>

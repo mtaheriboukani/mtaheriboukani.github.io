@@ -256,6 +256,9 @@ html { background: #F8F5EE; -webkit-text-size-adjust: 100%; }
 .kp-read dd { margin: 0; max-width: 46em; }
 .kp-eval-note { margin: 10px 0 0; font: 400 13px/1.45 var(--mono); letter-spacing: 0.02em; color: var(--ink-2); }
 .kp-eval-people { margin: clamp(28px, 3.4vw, 48px) 0 0; max-width: 34em; font: italic 400 clamp(20px, 1.7vw, 26px)/1.4 var(--serif); letter-spacing: -0.006em; text-wrap: pretty; }
+.kp-prop-link { margin: 22px 0 0; font: 500 15px/1.4 var(--sans); }
+.kp-prop-link a { color: var(--teal); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.kp-prop-link a:hover { color: var(--ink); }
 .kp-lead { margin: clamp(36px, 4.4vw, 64px) 0 0; max-width: 31em; font: italic 400 clamp(21px, 1.9vw, 29px)/1.36 var(--serif); letter-spacing: -0.008em; text-wrap: balance; }
 .kp-lead a, .kp-credit-text a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .kp-lead a { color: var(--teal); }
@@ -274,6 +277,13 @@ html { background: #F8F5EE; -webkit-text-size-adjust: 100%; }
 .kp-foot nav a { display: inline-flex; align-items: center; min-height: 44px; font: 400 17px/1.2 var(--serif); text-decoration: none; }
 .kp-foot nav a:hover { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .kp-foot p { margin: 6px 0 0; color: var(--ink-2); font-size: 13px; }
+.kp-email a { text-decoration: none; }
+.kp-email a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
+.kp-copy {
+  margin-left: 8px; padding: 3px 9px; border: 1px solid var(--rule); background: transparent;
+  color: var(--ink-2); font: 400 12px/1.2 var(--mono); cursor: pointer; vertical-align: 0;
+}
+.kp-copy:hover, .kp-copy[data-copied] { color: var(--teal); border-color: var(--teal); }
 
 /* ---- smaller screens ---- */
 @media (max-width: 1099px) {

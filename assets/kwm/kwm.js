@@ -590,5 +590,33 @@
   window.addEventListener("hashchange", () => unfold(location.hash));
   if (location.hash) { const t = unfold(location.hash); if (t && more && more.contains(t)) requestAnimationFrame(() => t.scrollIntoView()); }
 
+  // one-click email copy button in the footer
+  for (const btn of document.querySelectorAll("[data-copy-email]")) {
+    let timer = 0;
+    btn.addEventListener("click", () => {
+      const addr = btn.getAttribute("data-copy-email");
+      if (!addr) return;
+      const done = () => {
+        clearTimeout(timer);
+        btn.textContent = "Copied";
+        btn.setAttribute("data-copied", "");
+        btn.setAttribute("aria-label", "Email address copied");
+        timer = setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.removeAttribute("data-copied");
+          btn.setAttribute("aria-label", "Copy email address");
+        }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(done).catch(() => {});
+      else {
+        const ta = document.createElement("textarea");
+        ta.value = addr; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* ignored */ }
+        ta.remove(); done();
+      }
+    });
+  }
+
   choose(CLIPS[0].id);   // opens on clip 1, waiting for Play
 })();

@@ -11,6 +11,39 @@
     });
   }
 
+  // one-click email copy buttons
+  const copyText = (text) => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* ignored */ }
+    ta.remove();
+    return Promise.resolve();
+  };
+  for (const btn of document.querySelectorAll("[data-copy-email]")) {
+    let timer = 0;
+    btn.addEventListener("click", () => {
+      const addr = btn.getAttribute("data-copy-email");
+      if (!addr) return;
+      copyText(addr).then(() => {
+        clearTimeout(timer);
+        btn.textContent = "Copied";
+        btn.setAttribute("data-copied", "");
+        btn.setAttribute("aria-label", "Email address copied");
+        timer = setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.removeAttribute("data-copied");
+          btn.setAttribute("aria-label", "Copy email address");
+        }, 2000);
+      }).catch(() => {});
+    });
+  }
+
   const videos = [...document.querySelectorAll("video[data-autoplay]")];
   if (!videos.length) return;
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
