@@ -43,6 +43,23 @@
       }).catch(() => {});
     });
   }
+  for (const btn of document.querySelectorAll("[data-copy-target]")) {
+    let timer = 0;
+    const label = btn.textContent;
+    btn.addEventListener("click", () => {
+      const target = document.querySelector(btn.getAttribute("data-copy-target"));
+      if (!target) return;
+      copyText(target.textContent.trim()).then(() => {
+        clearTimeout(timer);
+        btn.textContent = "Copied";
+        btn.setAttribute("data-copied", "");
+        timer = setTimeout(() => {
+          btn.textContent = label;
+          btn.removeAttribute("data-copied");
+        }, 2000);
+      }).catch(() => {});
+    });
+  }
 
   const videos = [...document.querySelectorAll("video[data-autoplay]")];
   if (!videos.length) return;

@@ -134,6 +134,16 @@ figcaption { max-width: 56em; margin: 10px auto 0; text-align: center; text-wrap
 .pub-title a:hover { text-decoration: underline; }
 .pub-meta { margin: 0 0 4px; color: var(--muted); }
 .panel .pills { justify-content: flex-start; margin-top: 14px; }
+.cite-fold { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cite-fold summary { cursor: pointer; font-size: 16px; font-weight: 700; color: var(--accent); list-style-position: outside; margin-left: 1.1em; }
+.cite-fold summary::marker { color: var(--accent); }
+.cite-box { margin-top: 12px; }
+.bibtex {
+  margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--soft); color: var(--ink);
+  font: 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.copy-bib { margin: 10px 0 0; padding: 5px 12px; }
 .cv h2 { margin: 26px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--accent); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
 .cv h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .cv ul { list-style: none; padding: 0; }
