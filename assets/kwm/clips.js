@@ -1,6 +1,67 @@
 /* Keep What Matters: the clips (built by build_data.py; captions from each source's transcript). */
 window.KWM_CLIPS = [
  {
+  "id": "c10",
+  "title": "The music is the lesson",
+  "where": "Yale MUSI 112, Craig Wright's class",
+  "len": 22.0,
+  "video": "/assets/kwm/c10.mp4",
+  "poster": "/assets/kwm/c10.jpg",
+  "orig": "/assets/kwm/c10_orig.mp3",
+  "sounds": [
+   {
+    "id": "chatter",
+    "label": "Students chatting",
+    "role": "reduce",
+    "kind": "voices",
+    "spans": [
+     [
+      0.0,
+      22.0
+     ]
+    ],
+    "why": "Background voices that nobody is meant to follow.",
+    "src": "/assets/kwm/c10_chatter.mp3",
+    "gainDb": 0.0
+   }
+  ],
+  "inner": [
+   {
+    "id": "viola",
+    "label": "Viola playing a scale",
+    "role": "keep",
+    "kind": "music",
+    "spans": [
+     [
+      9.5,
+      20.4
+     ]
+    ],
+    "why": "The scale is the example being taught. A filter that turns music down would remove the lesson itself."
+   }
+  ],
+  "react": [
+   {
+    "t": 9.5,
+    "text": "The violist plays"
+   }
+  ],
+  "caps": [
+   {
+    "t0": 0.4,
+    "t1": 7.9,
+    "who": "Violist",
+    "text": "So again, this is on a viola, so it has a deeper, darker timbre than a violin, but here's a scale."
+   },
+   {
+    "t0": 20.5,
+    "t1": 22.0,
+    "who": "Professor",
+    "text": "Wow. You did something there at the end."
+   }
+  ]
+ },
+ {
   "id": "c8",
   "title": "Typing that matters",
   "where": "MIT 6.0001, Ana Bell",
@@ -20,7 +81,7 @@ window.KWM_CLIPS = [
       19.7
      ]
     ],
-    "why": "The typing is the demonstration: the code appears on screen as she types it. The same kind of sound was turned down in \"The team laughs\".",
+    "why": "The typing is the demonstration: the code appears on screen as she types it. The same kind of sound is turned down in \"The team laughs\".",
     "src": "/assets/kwm/c8_typing.mp3",
     "gainDb": 0.0
    }
@@ -80,67 +141,6 @@ window.KWM_CLIPS = [
     "t1": 22.0,
     "who": "Lecturer",
     "text": "In this case, this is actually going to print this number"
-   }
-  ]
- },
- {
-  "id": "c10",
-  "title": "The music is the lesson",
-  "where": "Yale MUSI 112, Craig Wright's class",
-  "len": 22.0,
-  "video": "/assets/kwm/c10.mp4",
-  "poster": "/assets/kwm/c10.jpg",
-  "orig": "/assets/kwm/c10_orig.mp3",
-  "sounds": [
-   {
-    "id": "chatter",
-    "label": "Students chatting",
-    "role": "reduce",
-    "kind": "voices",
-    "spans": [
-     [
-      0.0,
-      22.0
-     ]
-    ],
-    "why": "Background voices that nobody is meant to follow.",
-    "src": "/assets/kwm/c10_chatter.mp3",
-    "gainDb": 0.0
-   }
-  ],
-  "inner": [
-   {
-    "id": "viola",
-    "label": "Viola playing a scale",
-    "role": "keep",
-    "kind": "music",
-    "spans": [
-     [
-      9.5,
-      20.4
-     ]
-    ],
-    "why": "The scale is the example being taught. A filter that turns music down would remove the lesson itself."
-   }
-  ],
-  "react": [
-   {
-    "t": 9.5,
-    "text": "The violist plays"
-   }
-  ],
-  "caps": [
-   {
-    "t0": 0.4,
-    "t1": 7.9,
-    "who": "Violist",
-    "text": "So again, this is on a viola, so it has a deeper, darker timbre than a violin, but here's a scale."
-   },
-   {
-    "t0": 20.5,
-    "t1": 22.0,
-    "who": "Professor",
-    "text": "Wow. You did something there at the end."
    }
   ]
  },

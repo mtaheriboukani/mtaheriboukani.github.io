@@ -302,13 +302,8 @@
       rows.push(r);
       return r;
     };
-    // 1. the recording itself; under it, where the captions have words, thin marks for speech
-    const own = clip.orig ? lane({ own: true, cls: "own", label: clip.ownLabel || "Recorded sound" }) : null;
-    for (const c of clip.caps) {
-      if (!own || /^\[/.test(c.text)) continue;
-      const m = el("i", { class: "kwm-say" }); m.style.left = pct(c.t0); m.style.width = `${Math.max(0.4, 100 * (c.t1 - c.t0) / L).toFixed(3)}%`;
-      own.track.append(m);
-    }
+    // 1. the recording itself
+    if (clip.orig) lane({ own: true, cls: "own", label: clip.ownLabel || "Recorded sound" });
     // 2. parts of the recording that a version acts on: no file of their own, so flat bars, not waveforms
     for (const s of clip.inner) {
       const r = lane({ inner: true, sound: s, cls: "inner", label: s.label, note: "in the recording" });

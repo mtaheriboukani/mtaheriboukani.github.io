@@ -62,11 +62,11 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
 
     <div class="kwm-timeline">
       <div class="kwm-lanes" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" aria-valuetext="0:00" aria-label="Timeline of the sounds in the clip. Arrow keys move one second, Page Up and Page Down five seconds."></div>
-      <p class="kwm-legend"><span><i class="k"></i>kept</span><span><i class="d"></i>turned down</span><span><i class="s"></i>speech, from the captions</span><span><i class="e">&#9673;</i>people on screen react</span></p>
+      <p class="kwm-legend"><span><i class="k"></i>kept</span><span><i class="d"></i>turned down</span><span><i class="e">&#9673;</i>people on screen react</span></p>
     </div>
 
     <div class="kwm-more">
-      <details class="kwm-fold" open>
+      <details class="kwm-fold">
         <summary>What this version does to each sound</summary>
         <ul class="kwm-why" aria-live="polite"></ul>
       </details>
@@ -74,7 +74,6 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
         <summary>Mix it yourself</summary>
         <div class="kwm-mix-body"></div>
       </details>
-      <p class="kwm-keys"><kbd>Space</kbd> play or pause <kbd>1</kbd>–<kbd class="to">4</kbd> versions <kbd>←</kbd> <kbd class="to">→</kbd> one second on the timeline <kbd>Page Up</kbd> <kbd class="to">Page Down</kbd> five seconds</p>
     </div>
   </div>
   <figcaption class="kp-cap">
@@ -84,7 +83,7 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
     <details class="kp-fold kp-how">
       <summary>How the waveforms are calculated</summary>
       <p>Every added sound is its own audio file. Its peak level is measured in 1,000 short windows across the clip (in dBFS, from &minus;72 to 0) when the page is built. The page adds the gain the chosen version gives that sound: none in the Full mix; &minus;10 dB for everything except voices in Dialogue boost; &minus;30 dB for listed kinds (typing, phones, sirens, machines, hums, background voices and music) in Category filter; &minus;24 dB for sounds marked to reduce in Keep What Matters. The result is drawn on a square-root amplitude scale, so a sound turned down by 24 dB appears about a quarter as tall instead of disappearing.</p>
-      <p>The clip's own recording is drawn the same way. Sounds inside it, such as a viola in a lecture or laughter in a meeting, cannot be measured on their own, so they are shown as flat bars over the times they occur. The thin marks under the recording show where the captions have words.</p>
+      <p>The clip's own recording is drawn the same way. Sounds inside it, such as a viola in a lecture or laughter in a meeting, cannot be measured on their own, so they are shown as flat bars over the times they occur.</p>
     </details>
   </figcaption>
 </figure>
@@ -174,7 +173,7 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
   <div class="kp-credit-text">
     <details class="kp-fold">
       <summary>Video sources and licences</summary>
-      <p>Clip 1: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">6.0001</a> (Ana Bell), CC BY-NC-SA 4.0. Clip 2: <a href="https://oyc.yale.edu/music/musi-112/lecture-2">Open Yale Courses, MUSI 112</a> (Craig Wright, with Jacob Adams on viola), CC BY-NC-SA 3.0. Clip 6: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">18.06</a> (Gilbert Strang), CC BY-NC-SA 4.0. Each lecture clip is a 22-second cut with sounds added, shared under the same licence as its course; their captions come from the courses' transcripts.</p>
+      <p>Clip 1: <a href="https://oyc.yale.edu/music/musi-112/lecture-2">Open Yale Courses, MUSI 112</a> (Craig Wright, with Jacob Adams on viola), CC BY-NC-SA 3.0. Clip 2: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">6.0001</a> (Ana Bell), CC BY-NC-SA 4.0. Clip 6: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">18.06</a> (Gilbert Strang), CC BY-NC-SA 4.0. Each lecture clip is a 22-second cut with sounds added, shared under the same licence as its course; their captions come from the courses' transcripts.</p>
       <p>Clip 3: <a href="https://commons.wikimedia.org/wiki/File:Cable_News_street_interview_about_%242_scheme_(20250221172816).webm">"Cable News street interview about $2 scheme"</a> by HingWahStreet, CC BY 4.0, as an English-subtitled excerpt mixed with a trimmed and filtered cut of <a href="https://commons.wikimedia.org/wiki/File:Ambulance_responding_sirens_in_Edinburgh_(2019).webm">"Ambulance responding sirens in Edinburgh (2019)"</a> by Kevin.B, CC BY-SA 4.0. The mixed clip is shared under CC BY-SA 4.0. For this page the top of the picture was cropped, and the ambulance was separated from the interview so that it can be turned down on its own.</p>
       <p>Clip 4: <a href="https://commons.wikimedia.org/wiki/File:Disney%27s_Animal_Kingdom40.ogv">"Disney's Animal Kingdom40"</a> by Matanya, CC BY 3.0 (the parrot sings "(How Much Is) That Doggie in the Window?" by Bob Merrill). Clip 7: <a href="https://commons.wikimedia.org/wiki/File:Opening_koffiehuis_De_Branderij.webm">"Opening koffiehuis De Branderij"</a> by AAVISIE, CC BY 3.0. Clip 9: <a href="https://commons.wikimedia.org/wiki/File:260121-TOK-PACSPOT-DFAC_COOKING_CONTEST-_CEPPI-NO_GRAPHICS_(995863).webm">"DFAC cooking contest"</a>, U.S. Navy AFN Tokyo video by Seaman Nicholas Ceppi, public domain. Clips 4, 7 and 9 were cut to 22 seconds and given added sounds.</p>
       <p>Clip 5: <i>Friends</i>, season 5 episode 16, "The One with the Cop", Warner Bros. Television: a short excerpt shown for research illustration only. Clip 8: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a>, meeting IS1007d, CC BY 4.0. Clip 10: <a href="https://mango.blender.org/">Tears of Steel</a>, (CC) Blender Foundation | mango.blender.org, CC BY 3.0. Clips without a transcript have short descriptions in brackets instead of words.</p>
@@ -193,6 +192,6 @@ description: "Which sounds in a video carry its meaning? Turning down the sounds
 </section>
 </details>
 
-<script src="/assets/kwm/clips.js?v=7"></script>
+<script src="/assets/kwm/clips.js?v=9"></script>
 <script src="/assets/kwm/peaks.js?v=7"></script>
-<script src="/assets/kwm/kwm.js?v=8"></script>
+<script src="/assets/kwm/kwm.js?v=9"></script>
