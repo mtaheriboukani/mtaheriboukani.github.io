@@ -33,7 +33,8 @@ sup { font-size: 0.65em; line-height: 0; }
 .brand { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.01em; }
 .nav { display: flex; align-items: center; gap: 6px 20px; flex-wrap: wrap; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 16px; font-weight: 600; padding: 6px 0; }
-.nav a:hover { color: var(--ink); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+.nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 .theme-btn {
   display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; cursor: pointer;
   border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--ink);
